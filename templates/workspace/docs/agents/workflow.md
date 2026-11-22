@@ -13,8 +13,9 @@ Use the root and target module instructions. Follow links from the
 - Update the document that owns a changed fact. Do not copy the same fact into
   several summaries or append a session diary.
 - Read [memory.md](memory.md) before saving durable context or a handoff.
-- Read [delegation.md](delegation.md) before delegating substantial independent
-  research, context sorting, or implementation. Keep simple tasks in one agent.
+- In the primary session, read [delegation.md](delegation.md) when independent
+  work could benefit from another executor or the user asks to configure it.
+  Delegates follow their handoff. Keep simple tasks in one agent.
 - Read [collaboration.md](collaboration.md) when another agent's work overlaps or
   when coordinating concurrent tasks. No mandatory multi-agent ceremony for solo work.
 - Protocol source links are provenance. Do not fetch updates during ordinary work.

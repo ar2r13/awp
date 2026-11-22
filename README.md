@@ -2,7 +2,11 @@
 
 AWP helps a coding agent set up a project workspace with local instructions and documentation.
 
-1. Download [bootstrap/AGENTS.md](bootstrap/AGENTS.md) and save it as `AGENTS.md` in your new project folder.
+1. Download [bootstrap/AGENTS.md](bootstrap/AGENTS.md) and save it as `AGENTS.md` in your new project folder. Set `Protocol base` in that copy to use a different pinned revision or local checkout.
 2. Open that folder in your coding agent. Ask it to read `AGENTS.md` and describe what you want to build.
 
-The agent sets up the workspace and replaces the starter file with your project instructions. Future sessions use the local files.
+The agent sets up the workspace and replaces the starter file with your project instructions. Future sessions use the local files. AWP does not fetch remote instructions during ordinary work.
+
+For an existing workspace, select a new pinned AWP revision or local checkout and ask your agent to [update the workspace in place](protocol/update.md).
+
+For tasks that benefit from multiple agents, use the workspace's [delegation rules](templates/workspace/docs/agents/delegation.md) to opt in to native subagents or other coding CLIs.

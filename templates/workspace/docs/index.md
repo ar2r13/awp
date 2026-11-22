@@ -6,7 +6,7 @@
 - [Working rules](agents/workflow.md): how to load context and carry out tasks.
 - [Memory rules](agents/memory.md): read when saving durable context or a handoff.
 - [Collaboration](agents/collaboration.md): read when coordinating concurrent work.
-- [Delegation](agents/delegation.md): read when using subagents or choosing their effort.
+- [Delegation](agents/delegation.md): read when considering native subagents or other coding CLIs.
 
 {{MODULE_DOCUMENTATION_LINKS}}
 

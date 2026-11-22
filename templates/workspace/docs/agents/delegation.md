@@ -1,28 +1,103 @@
 # Bounded delegation
 
-Use subagents when supported for substantial independent research, document
-classification, or implementation in separate areas. Handle small lookups and
-edits directly. Parallelism is useful only when it justifies the additional context
-and coordination; it does not guarantee fewer tokens.
+Consider delegation for substantial independent research, review, or implementation,
+or when another executor has a capability the primary agent needs. Keep small lookups
+and edits in the primary session. Read this guide when delegation would help or the
+user asks to configure it.
 
-- Give each subagent a bounded question, relevant sources, allowed edit scope,
-  and a concise expected result with evidence links and unresolved questions.
-  Avoid full chat history when a focused handoff suffices and the tool allows it.
-- Do not duplicate the delegated investigation in the parent. Read the returned
-  findings and verify consequential claims at their source. Do not collect raw
-  document dumps or create nested delegation unless the task requires it.
-- Respect user-selected models and effort. Otherwise use a configured lightweight
-  model for straightforward extraction or classification, where selection is
-  supported. Use supported low effort for simple work, medium for bounded
-  implementation, and high for ambiguous reasoning or complex review. Increase
-  effort when task difficulty or failed checks justify it, not for every task.
-- Check the actual tool interface before requesting model, effort, or context
-  inheritance settings. These instructions express preferences, not controls.
-  If overrides are unavailable, use the inherited/configured settings or keep the
-  task in the parent; never claim that a cheaper model was selected without evidence.
-- Do not change the parent session's configuration or create provider-specific
-  agent configuration just to satisfy this policy. Such setup is a separate task.
-- Read [collaboration.md](collaboration.md) before concurrent edits in shared areas.
+## Session roles
 
-Use the tools' documented defaults when no suitable override is available. Model
-names, effort levels, inheritance behavior, and billing vary between tools.
+The session handling the user's request directly is the orchestrator. Start
+every child's task prompt with `AWP_ROLE=delegate`, including for native
+subagents. For a CLI child, also set `AWP_ROLE=delegate` in the child process
+environment where supported. A delegate marker in either place takes precedence
+over shared workspace instructions that invite delegation. A delegate never
+discovers or launches another coding CLI, even from the same workspace. Keep
+executor selection and cross-provider launches in the orchestrator. A delegate
+that needs another provider returns the request to the orchestrator.
+
+## Set up delegation once
+
+When delegation first looks worthwhile or the user asks to set it up, check the
+saved inventory for the intended environment. If there is none, ask whether you
+may look for installed coding agents and available models and save the results
+for reuse. If the user declines, continue directly. Skip this setup at bootstrap.
+
+After approval, inspect native agent tools exposed by the session. For local
+executors, check `PATH` with `command -v` and look in standard application, user
+bin, and package-manager install locations for the OS. Look for known tools such
+as `codex`, `claude`, and `gemini` and recognize other coding-agent launchers in
+those locations. The user may supply another name or path. Use version and help
+output, model pickers, and installed model runtimes' listing commands where
+available. An installed CLI, an installed local model, and a provider model
+available to the current account are distinct facts. Mark unknown availability
+and show a configured default as such. Keep the scan read-only. Skip credentials,
+unrelated files, installs, and test runs that could incur charges.
+
+Save the short inventory in the user's private `~/.awp/executors.md`, grouped by
+execution environment, with paths, versions, discovered models or defaults, and
+the scan date. Reuse it across projects and sessions, including when the scan
+finds nothing. Check native tools against the current session. Refresh the
+inventory on request. If a selected executor stops working, check that executor only.
+
+When setting permissions for the first time or at the user's request, show the
+relevant executors and models together and ask which to allow and whether to
+save that choice. For a saved choice, use the workspace's private
+`.local/agents/delegation.md`. Record allowed executors, environments, model IDs
+or explicitly allowed defaults, data, tools, and write scope, plus any effort,
+spend, concurrency, or nesting limits the user sets. Keep both files free of
+credentials. Inventory entries do not grant permission to delegate.
+
+## Choose an executor
+
+Apply the current prompt first. "Do not delegate" skips delegation and discovery
+for the task. "Use only Claude with this model" limits the task to that choice
+and can authorize it for this task. Saved workspace choices apply otherwise.
+Save a new choice only when the user asks. Use existing tool permissions in
+every case. If no suitable choice is authorized, work in the primary session.
+
+Compare eligible executors with doing the work directly. Use the least costly
+reliable model and supported effort for the job, factoring in time, context
+transfer, verification, and likely retries as well as model charges. Favor
+native tools when they meet the need with less overhead. Use another provider
+or environment for a concrete benefit. Treat uncertain pricing as unknown and
+apply a hard budget through executor controls when required. Confirm that
+settings, inherited tools, and fallbacks respect the approved scope. If an
+executor cannot honor that scope, choose another or work directly.
+
+## Dispatch and review
+
+- Give each child a unique task ID, goal, relevant project rules and sources,
+  allowed tools and edit scope, expected result, and verification criteria.
+  Share the minimum context with the approved provider and environment. Include
+  the revision and file mapping for remote work and verify any returned patch
+  against the intended base. Keep credentials and unrelated workspace data out
+  of handoffs. Use the narrowest available permissions and sandbox.
+- Give independent tasks separate owners and run them in parallel only when
+  worthwhile. Read [collaboration.md](collaboration.md) before concurrent edits.
+  Use disjoint write scopes or existing branch/worktree isolation. When scopes
+  overlap, sequence the edits or assign one child a read-only review.
+- Put the role marker and `Remaining native depth: 0` in each handoff by
+  default. Use native nesting only when useful, authorized, and supported.
+  Set finite depth and run limits and pass ancestor task IDs and goals, the
+  remaining native depth, and a share of the remaining runs and budget. Each
+  hop reduces the depth and passes on the delegate role. Native children may
+  only take smaller, distinct subtasks. Use native tool restrictions where
+  supported to disable delegation in leaf sessions. The orchestrator owns the
+  total allocation across concurrent branches.
+- Track each run until it completes, fails, or is stopped. Check its status and
+  edits before retrying. Stop a stalled run before reassigning its write scope.
+  Collect a concise result, evidence, checks, and unresolved issues. Verify
+  consequential claims and changes before integrating them. Avoid repeating the
+  delegated investigation in the primary session.
+
+## Existing CLI entry points
+
+An orchestrator can invoke another CLI when permitted. For an eligible candidate,
+check `codex exec --help` or `claude --help` as needed. Codex offers `codex exec`
+with a model selector and sandbox mode. Claude Code offers `claude -p` with
+model, effort, and tool controls. Use the installed version's flags for the approved
+model and scope and pass a bounded prompt through standard input. Inspect the
+native tools separately before considering nested calls. These references are
+for capability checks when needed. [Codex CLI](https://learn.chatgpt.com/docs/non-interactive-mode)
+[Claude Code CLI](https://code.claude.com/docs/en/cli-reference)

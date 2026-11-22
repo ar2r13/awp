@@ -18,6 +18,11 @@ Keep durable knowledge in its owning document, not in a session log.
 Agent-maintained context belongs at the workspace level, outside code repositories.
 Keep module notes in workspace `docs/modules/<module>/`, not inside the module.
 
-Use the local rules for this initialized workspace. Refresh protocol rules only
-on request. For a resumed task, check any relevant active handoff and verify
-progress against the current files before continuing.
+An `AWP_ROLE=delegate` marker in the task or environment identifies a delegated
+session. Follow the handoff. Only the session handling the user's request
+directly may discover or launch other coding CLIs.
+
+Use the local rules for this initialized workspace. When asked to update AWP,
+read `protocol/update.md` from the owner-selected target source. For a resumed
+task, check any relevant active handoff and verify progress against the current
+files before continuing.

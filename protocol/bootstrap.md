@@ -55,8 +55,10 @@ Use these source files and destinations:
 | `templates/workspace/AGENTS.md` | Root `AGENTS.md`, written when workspace setup is complete |
 
 Fill templates with the actual project context and remove unused sections and
-unresolved braces. Runtime workflow, memory, collaboration, and delegation documents can be
-copied as written; their relative links are designed for their destination.
+unresolved braces. Copy workflow, memory, collaboration, and delegation as written
+where absent. Their relative links are designed for their destination. Delegation
+is optional. Bootstrap only copies the reference and leaves executor discovery
+and permissions to tasks that need them.
 
 For each module, include only applicable guidance from its selected profile in
 its local instructions. If the user selected additional standards, read and
