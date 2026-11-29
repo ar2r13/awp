@@ -1,9 +1,20 @@
 # Bounded delegation
 
-Consider delegation for substantial independent research, review, or implementation,
-or when another executor has a capability the primary agent needs. Keep small lookups
-and edits in the primary session. Read this guide when delegation would help or the
-user asks to configure it.
+Delegate a step whenever a brief for it costs less than doing it, whether the
+steps run one after another or in parallel. When to delegate, what stays in the
+primary session, and which model tier a step gets are in the
+[working rules](workflow.md#delegation).
+
+Native subagents of the session's own tool on the lower and middle model tiers
+are permitted by default in every AWP workspace; the user narrows this only in
+the current prompt or with an explicit restriction saved in
+`.local/agents/delegation.md`, and a missing file is no restriction. For these
+subagents, skip "Set up delegation once" and the quota checks below: start the
+prompt with the role marker and `Remaining native depth: 0`, name the model,
+give the brief, and record the model in one task comment as described under
+"Dispatch and review". The setup, saved permissions, and quota checks apply to
+external coding CLIs, other providers, and the top model tier. Read the rest of
+this guide before using those, or when the user asks to configure delegation.
 
 ## Session roles
 
@@ -18,7 +29,8 @@ that needs another provider returns the request to the orchestrator.
 
 ## Set up delegation once
 
-When delegation first looks worthwhile or the user asks to set it up, check the
+When an external executor or the top tier first looks worthwhile, or the user
+asks to set up delegation, check the
 saved inventory for the intended environment. If there is none, ask whether you
 may look for installed coding agents and available models and save the results
 for reuse. If the user declines, continue directly. Skip this setup at bootstrap.
@@ -54,19 +66,19 @@ Apply the current prompt first. "Do not delegate" skips delegation and discovery
 for the task. "Use only Claude with this model" limits the task to that choice
 and can authorize it for this task. Saved workspace choices apply otherwise.
 Save a new choice only when the user asks. Use existing tool permissions in
-every case. If no suitable choice is authorized, work in the primary session.
+every case. Native subagents on the lower and middle tiers are authorized by
+default (see above). If no other suitable choice is authorized, use such a
+subagent or work in the primary session.
 
 Compare direct work, native tools, and approved external executors. First
 filter by task fit: required tools and context, ambiguity, consequences of
-errors, and how easily the result can be verified. Use a lightweight model
-and low effort for bounded work with clear checks when it can meet them.
-Use a capable general-purpose model for routine implementation and debugging.
-Use a stronger model or higher effort when complexity, risk, or a failed
-verification warrants it. Among capable options, minimize expected total
+errors, and how easily the result can be verified. Pick the tier by the
+[working rules](workflow.md#delegation); raise the tier or effort after a
+failed verification. Among capable options, minimize expected total
 cost, including context, reasoning, verification, retries, and coordination.
 Choose an explicit model and supported effort where the executor exposes both.
 
-Before dispatch, check fresh, read-only quota information for shortlisted
+For external executors, other providers, and the top tier, check fresh, read-only quota information for shortlisted
 candidates when available through the approved environment. Match it to the
 actual provider, account or workspace, billing mode, and model bucket. Check
 all applicable windows (including five-hour and weekly limits), reset times,
@@ -95,11 +107,17 @@ fallbacks within the user's authorization.
 
 ## Dispatch and review
 
-- Give each child a unique task ID, goal, relevant project rules and sources,
+- A native subagent on the lower or middle tier that does a step of the
+  orchestrator's claimed issue works under that issue: the orchestrator keeps
+  the claim and adds one comment naming the subagent's model, effort, and step.
+  The bullets below otherwise apply to every child.
+- Give each child a unique task ID (for a step of the orchestrator's issue,
+  its ID and a step label), goal, relevant project rules and sources,
   allowed tools and edit scope, expected result, and verification criteria.
-  Follow the [Beads dispatch rules](beads.md). A worker claims its own issue.
-  Record the chosen provider, model, effort, and a brief reason for the choice
-  in a Beads comment. The worker records the settings actually used.
+  For a separate issue, follow the [Beads dispatch rules](beads.md): the worker
+  claims its own issue. Record the chosen provider, model, effort, and a brief
+  reason for the choice in a Beads comment. The worker records the settings
+  actually used.
   Read-only review of an active issue returns findings to its owner.
   Include the applicable documentation language and effective `Reply language`
   in each handoff. Delegates use the reply language for user-facing output and

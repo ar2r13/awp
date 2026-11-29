@@ -6,7 +6,7 @@
 - [Working rules](agents/workflow.md): how to load context and carry out tasks.
 - [Memory rules](agents/memory.md): read when saving durable context.
 - [Collaboration](agents/collaboration.md): read when coordinating concurrent work.
-- [Delegation](agents/delegation.md): read when considering native subagents or other coding CLIs.
+- [Delegation](agents/delegation.md): read before dispatching a subagent, using another coding CLI or provider, or configuring delegation.
 - [Beads](agents/beads.md): check, claim, and update project tasks.
 - [Beads setup](agents/beads-setup.md): initialize, connect, or migrate task tracking.
 - [Project Manager](../skills/project-manager/SKILL.md): capture requests, plan work, or report status.

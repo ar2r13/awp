@@ -41,11 +41,13 @@ live. Complete any pending migration before treating the Beads queue as complete
    and add a short claim comment. Update the metadata and comment if the
    active model or reasoning settings change.
 2. Tell the user the ID and begin authorized, unblocked work in the same
-   session. For delegated work, the Project Manager finds or creates the
-   issue, checks readiness and ownership, and follows the [delegation rules](delegation.md)
-   to launch a permitted executor with the ID, scope, and acceptance criteria.
-   The executor claims under its own session ID so the issue shows the actual
-   executor.
+   session. A native subagent doing a step of the claimed issue works under
+   it: the claiming session stays the owner and records the subagent's model
+   in one comment. For delegated work on a separate issue, the Project Manager
+   finds or creates the issue, checks readiness and ownership, and follows the
+   [delegation rules](delegation.md) to launch a permitted executor with the
+   ID, scope, and acceptance criteria. The executor claims under its own
+   session ID so the issue shows the actual executor.
 3. Add a few lines with `bd comments add ID "…"` after the first verified
    result, at meaningful milestones, when blocked, and before handoff. Write
    notes as work progresses, while there is still session capacity. Record

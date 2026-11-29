@@ -64,8 +64,9 @@ unresolved braces. Set `Reply language` in the root entry from the user's first
 prompt or their latest explicit ongoing preference. Leave the field empty if
 the language is unclear. Copy the agent rules and skill as written where absent.
 Their relative links are designed for their destination.
-Delegation is optional. Bootstrap only copies the reference and leaves executor
-discovery and permissions to tasks that need them.
+The templates make native subagents on the lower and middle model tiers the
+default. External executors are optional: bootstrap only copies the reference
+and leaves executor discovery and permissions to tasks that need them.
 
 For each module, include only applicable guidance from its selected profile in
 its local instructions. If the user selected additional standards, read and

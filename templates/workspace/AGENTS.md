@@ -33,9 +33,22 @@ session handling the user directly, infer it from their first prompt if unset
 and record it here. Update the entry when the user asks to change their reply
 language. Apply one-off requests only to the requested reply or task.
 
+Delegate by default. In the session handling the user's request directly,
+before each step of a task, ask whether a brief for it would be shorter than the
+work: the spec exists or fits in a few lines, the files and the check can be
+named, and the step does not need this conversation's context. If so, give the
+step to a native subagent of this tool on the cheapest model that does it well,
+naming the model, and do not do it yourself. Steps done one after another
+qualify as much as parallel ones: the reason is the orchestrating model's token
+cost, not speed. The test settles any doubt about whether to spawn. Native
+subagents on the lower and middle model tiers need no permission, executor
+inventory, or quota check. What stays in this session and which tier a step
+gets are in the [working rules](docs/agents/workflow.md#delegation).
+
 An `AWP_ROLE=delegate` marker in the task or environment identifies a delegated
-session. Follow the handoff. Only the session handling the user's request
-directly may discover or launch other coding CLIs.
+session. Follow the handoff and do not delegate further unless it grants
+remaining native depth. Only the session handling the user's request directly
+may discover or launch other coding CLIs.
 
 Use the local rules for this initialized workspace. When asked to update AWP,
 read `protocol/update.md` from the owner-selected target source.
