@@ -14,8 +14,8 @@ or a reproducible pitfall. Record evidence or a code/document link where useful.
   contradictory notes. Recheck facts likely to have changed before relying on them.
 - Do not save chat transcripts, routine edits, raw tool output, secrets, or an
   automatic changelog. Do not create a memory file after every task.
-- Keep temporary handoffs in task files, not permanent project instructions.
-  Remove a completed task file after transferring any durable facts to their owner.
+- Keep task status, priority, dependencies, progress, and handoffs in
+  [Beads](beads.md). Link durable project facts from issues when relevant.
 - If tool-specific local notes are useful, use workspace `.local/agents/<tool>.md`,
   outside code repositories; do not create the folder otherwise.
   Shared rules must not depend on private notes or a tool's built-in memory.

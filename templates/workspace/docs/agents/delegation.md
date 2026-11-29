@@ -69,6 +69,11 @@ executor cannot honor that scope, choose another or work directly.
 
 - Give each child a unique task ID, goal, relevant project rules and sources,
   allowed tools and edit scope, expected result, and verification criteria.
+  Follow the [Beads dispatch rules](beads.md). A worker claims its own issue.
+  Read-only review of an active issue returns findings to its owner.
+  Include the applicable documentation language and effective `Reply language`
+  in each handoff. Delegates use the reply language for user-facing output and
+  pass both language requirements on in any authorized nested handoff.
   Share the minimum context with the approved provider and environment. Include
   the revision and file mapping for remote work and verify any returned patch
   against the intended base. Keep credentials and unrelated workspace data out

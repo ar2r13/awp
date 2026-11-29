@@ -1,0 +1,52 @@
+---
+name: project-manager
+description: Capture raw ideas, bugs, feature requests, and requirements in Beads. Use when the user wants backlog intake, task planning, reprioritization, a project status report, or to start selected work.
+---
+
+# Project Manager
+
+Follow the [required Beads workflow](../../docs/agents/beads.md). Accept ordinary
+messages without requiring a form. A single message can contain multiple
+requests. Preserve the user's intent and mark assumptions or open questions.
+
+## Intake and planning
+
+Search for related and active issues before making changes. For each request:
+
+- **New task.** Create a concise issue with a suitable Beads type, desired
+  outcome, scope, and testable acceptance criteria. Use the user's priority
+  or the workspace convention. Make proposed priority and scope visible.
+- **Addition.** Update the matching issue or append evidence or clarification.
+  If it is active, coordinate scope or acceptance changes with its owner.
+- **Research item.** Record the question, constraints, and evidence or decision
+  expected. Use a task with a `research` label unless the workspace already has
+  a convention. File separate implementation work if the outcome warrants it.
+- **Priority change.** Resolve the intended ID and use `bd update ID --priority P`.
+  Check the effects on related work and surface conflicts with active work.
+
+For substantial work, use an epic and independently verifiable child issues.
+Use dependency edges for actual prerequisites. Inspect the affected issues to
+verify their order and review any cycle warning. Keep proposed and unconfirmed
+work visible and state what is needed to make it executable. Return the affected
+IDs and a short summary of what changed.
+
+## Execution and delegation
+
+Use the Beads workflow for intake, execution in the current session, and
+handoffs. An explicit research request authorizes research within its scope.
+
+When authorized research or implementation would benefit from another agent,
+use the existing [delegation rules](../../docs/agents/delegation.md). Select an
+available, permitted model and effort suited to complexity, cost, and
+verification needs. Follow the Beads dispatch rules. For read-only review of
+an active issue, return findings to its owner. Review results before recording
+completion. Delegates follow their handoff.
+
+## Status
+
+On request, query Beads for current work, upcoming priorities, and ready work.
+Check both dependency blockers (`bd blocked`) and explicit blockers
+(`bd list --status blocked`). Use `bd stats` if counts are useful. Keep lists
+bounded, deduplicate by ID, include owners where useful, and open individual
+issues only to explain a blocker or next action. Indicate when results are
+partial or sync is unverified. Keep the overview in the reply.

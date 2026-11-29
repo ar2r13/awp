@@ -10,14 +10,22 @@ pinned to a full commit SHA, without a trailing slash.
 
 ## Initialize
 
+Reply in the language of the user's first prompt unless they request another.
+Carry the language rules and ongoing `Reply language` preference into the
+initialized workspace's root `AGENTS.md`.
+Default to English for project documentation, following any user requirement
+or established convention for the intended readers.
+
 1. Inspect existing workspace files before fetching the protocol. If `docs/brief.md`
    exists, reuse it. If the brief, vision, architecture, documentation map, working
-   rules, and selected module instructions are complete and their local links
-   resolve, write the project entry from that context without fetching the protocol.
+   rules, Beads guides, Project Manager skill, and selected module instructions
+   are complete and their local links resolve, write the project entry from that
+   context without fetching the protocol.
    Record `INITIALIZED`, the protocol version and source, and link the local map
-   and working rules as references to read when needed, then continue with the
-   current task. Run the remaining
-   bootstrap steps only if the workspace is incomplete, preserving existing work.
+   and working rules as references to read when needed. Include the Beads and
+   Project Manager routing from the local documentation map, then follow the
+   local Beads setup guide before tracking work. Run the remaining bootstrap
+   steps only if the workspace is incomplete, preserving existing work.
 2. If the base is still unconfigured, ask the user for the protocol location.
    Do not guess a repository or use a search result as the source.
 3. Read `protocol/trust.md`, then `protocol/bootstrap.md`, relative to that base.

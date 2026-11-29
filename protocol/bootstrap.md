@@ -2,7 +2,9 @@
 
 Read [trust.md](trust.md) first. Paths below are relative to the selected protocol
 base. Template braces are instructions to fill, not text to leave in the output.
-Write project documents in the user's language unless they request another.
+Default to English for project documentation, following any user requirement
+or established convention for the intended readers. Preserve the original brief
+in its supplied language.
 
 ## 1. Understand the project
 
@@ -51,14 +53,19 @@ Use these source files and destinations:
 | `templates/workspace/docs/agents/memory.md` | `docs/agents/memory.md` |
 | `templates/workspace/docs/agents/collaboration.md` | `docs/agents/collaboration.md` |
 | `templates/workspace/docs/agents/delegation.md` | `docs/agents/delegation.md` |
+| `templates/workspace/docs/agents/beads.md` | `docs/agents/beads.md` |
+| `templates/workspace/docs/agents/beads-setup.md` | `docs/agents/beads-setup.md` |
+| `templates/workspace/skills/project-manager/SKILL.md` | `skills/project-manager/SKILL.md` |
 | `templates/module/AGENTS.md` | Each selected module's `AGENTS.md` |
 | `templates/workspace/AGENTS.md` | Root `AGENTS.md`, written when workspace setup is complete |
 
 Fill templates with the actual project context and remove unused sections and
-unresolved braces. Copy workflow, memory, collaboration, and delegation as written
-where absent. Their relative links are designed for their destination. Delegation
-is optional. Bootstrap only copies the reference and leaves executor discovery
-and permissions to tasks that need them.
+unresolved braces. Set `Reply language` in the root entry from the user's first
+prompt or their latest explicit ongoing preference. Leave the field empty if
+the language is unclear. Copy the agent rules and skill as written where absent.
+Their relative links are designed for their destination.
+Delegation is optional. Bootstrap only copies the reference and leaves executor
+discovery and permissions to tasks that need them.
 
 For each module, include only applicable guidance from its selected profile in
 its local instructions. If the user selected additional standards, read and
@@ -91,6 +98,8 @@ Before replacing the root entry, verify:
 
 Write the generated root immediately after these workspace checks, before
 implementation, application tests, or browser validation. `INITIALIZED` marks
-the workspace setup as complete. For a project task likely to span sessions,
-keep one short handoff in `docs/tasks/` using the local collaboration rules.
-Replace its current state at meaningful milestones and remove it when done.
+the workspace instructions as complete. Follow the local
+`docs/agents/beads-setup.md` to connect or initialize the workspace task store
+before starting requested project work. Use the installed CLI within the trust
+boundaries. If setup is pending, report it separately from workspace
+initialization and follow the local Beads rules for unavailable tracking.

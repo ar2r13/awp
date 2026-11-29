@@ -10,3 +10,9 @@ The agent sets up the workspace and replaces the starter file with your project 
 For an existing workspace, select a new pinned AWP revision or local checkout and ask your agent to [update the workspace in place](protocol/update.md).
 
 For tasks that benefit from multiple agents, use the workspace's [delegation rules](templates/workspace/docs/agents/delegation.md) to opt in to native subagents or other coding CLIs.
+
+[Beads](https://github.com/steveyegge/beads) owns project tasks and handoffs.
+Follow the [setup and migration guide](templates/workspace/docs/agents/beads-setup.md)
+to activate it. Ask the [Project Manager](templates/workspace/skills/project-manager/SKILL.md)
+to capture an idea, plan work, change priorities, start selected work, or report
+project status.

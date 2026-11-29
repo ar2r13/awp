@@ -1,0 +1,83 @@
+# Project tasks in Beads
+
+Beads owns tasks, priorities, dependencies, assignments, progress, and handoffs.
+Use the same workspace store from every module and worktree. From the workspace
+root, use `bd where` to confirm the selected store. See [setup](beads-setup.md)
+if the CLI is missing, the store is unavailable, or legacy task state is still
+live. Complete any pending migration before treating the Beads queue as complete.
+
+## Find work
+
+- For a known ID, start with `bd show ID`. Otherwise use
+  `bd search "specific terms" --limit 10`. Try relevant synonyms or description
+  filters and widen the search if capped. Check relevant in-progress work and
+  file scopes before creating or claiming a task.
+- Use `bd list --status in_progress --limit 10` and `bd ready --limit 10` to
+  scan active and unblocked work. Prefer short text output, or `--brief --json`
+  on list and ready when structured output is needed and supported. Open only
+  matching issues; load comments or dependencies when they matter.
+- Reuse an issue for the same outcome. Recheck before creating or retrying a
+  write. Coordinate concurrent intake so one session creates issues for any
+  overlapping scope. Search followed by create does not reserve that scope.
+- Before starting requested work, find its issue or create one with the goal,
+  material constraints, and acceptance criteria. Questions and discussions
+  without a request to do work need no issue. Leave filing and planning requests
+  queued without claiming them.
+
+## Start, update, and finish
+
+1. Check dependencies, explicit blockers, and the current assignee before
+   starting. The session doing the work claims it with
+   `bd update ID --claim --actor SESSION` before editing. Use a distinct
+   session ID as the actor on all issue writes. Keep one owner per issue and
+   use child issues for independent parallel work. If a claim fails, reread
+   the issue and coordinate with its owner. While working, renew the lease
+   with `bd heartbeat ID --actor SESSION` before its TTL elapses. If ownership
+   is lost, stop and reread the issue.
+2. Tell the user the ID and begin authorized, unblocked work in the same
+   session. For delegated work, the Project Manager finds or creates the
+   issue, checks readiness and ownership, and follows the [delegation rules](delegation.md)
+   to launch a permitted executor with the ID, scope, and acceptance criteria.
+   The executor claims under its own session ID so the issue shows the actual
+   executor.
+3. Add a few lines with `bd comments add ID "…"` after the first verified
+   result, at meaningful milestones, when blocked, and before handoff. Write
+   notes as work progresses, while there is still session capacity. Record
+   what changed, the repository and branch or worktree, important files,
+   checks that passed, and the next concrete step. Keep chat transcripts,
+   raw logs, and file contents out of comments.
+   For a task dependency use `bd dep add WAITING_ID PREREQUISITE_ID`.
+   For an external blocker, record the reason and unblock condition in a comment
+   and set the issue to `blocked`. Clear the blocker and restore the appropriate
+   status when work can resume.
+4. After verifying the acceptance criteria, record the outcome and checks
+   and close with `bd close ID --reason "Outcome and checks"`. Save durable
+   decisions in their [owning docs](memory.md) and link to them from the issue.
+
+## Hand off and resume
+
+- For a planned handoff, the outgoing session records progress, stops editing,
+  and releases its claim with
+  `bd update ID --assignee "" --status open --if-assignee SESSION --if-status in_progress --actor SESSION`.
+  If blocked, clear the assignee with the same ownership guard and
+  `--if-status blocked`, keeping the blocked status. Give the next session the ID.
+- After an unexpected stop, use `bd reclaim --id ID` on the store that granted
+  the lease. Let Beads enforce expiry and its grace period. Reread the issue
+  and keep an active owner's assignment. If recovery is unavailable, report
+  the blocker and coordinate with the owner or store operator.
+- To continue by ID, read `bd show ID` and the latest `bd comments ID`. Check
+  current files, Git status, and diff in the recorded repository and branch
+  or worktree. Check blockers and ownership, claim as above, then continue
+  from the nearest unfinished step.
+
+Claims apply to one shared database. Where agents use separate databases that
+sync through a Dolt remote, assign nonoverlapping issue and edit scopes before
+dispatch. See [collaboration](collaboration.md) for overlapping file edits.
+
+If Beads is unavailable, report the blocker and recover the selected store
+before starting project work or changing the backlog. Keep task updates out
+of Markdown even during an outage.
+
+Use `bd COMMAND --help` for version-specific syntax. Use
+`bd prime --no-memories` when Beads workflow context is needed, such as after a
+context reset. AWP's rules govern execution authorization, sync, and memory.
