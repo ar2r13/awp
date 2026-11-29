@@ -22,6 +22,11 @@ docs/
     memory.md
     collaboration.md
     delegation.md
+    beads.md              # task store rules
+    beads-setup.md        # connect or initialize the task store
+skills/
+  project-manager/
+    SKILL.md              # project-manager skill
 client/
   AGENTS.md               # TypeScript; commands not configured yet
 api/
