@@ -9,13 +9,14 @@ live. Complete any pending migration before treating the Beads queue as complete
 ## Find work
 
 - For a known ID, start with `bd show ID`. Otherwise use
-  `bd search "specific terms" --limit 10`. Try relevant synonyms or description
-  filters and widen the search if capped. Check relevant in-progress work and
-  file scopes before creating or claiming a task.
-- Use `bd list --status in_progress --limit 10` and `bd ready --limit 10` to
-  scan active and unblocked work. Prefer short text output, or `--brief --json`
-  on list and ready when structured output is needed and supported. Open only
-  matching issues; load comments or dependencies when they matter.
+  `bd search "specific terms" --status open,in_progress,blocked,deferred --limit 10`.
+  Refine the terms if capped. Open only plausible matches and check related
+  active work for ownership or overlapping files. Load comments and
+  dependencies only when needed for the current task.
+- Keep routine task context scoped to that issue. Consult closed issues
+  only for a specifically requested ID or relevant prior work needed for
+  the task. Keep closed issues closed and respect active assignments. Use
+  broader queue views for backlog, planning, or status requests.
 - Reuse an issue for the same outcome. Recheck before creating or retrying a
   write. Coordinate concurrent intake so one session creates issues for any
   overlapping scope. Search followed by create does not reserve that scope.
@@ -34,6 +35,11 @@ live. Complete any pending migration before treating the Beads queue as complete
    the issue and coordinate with its owner. While working, renew the lease
    with `bd heartbeat ID --actor SESSION` before its TTL elapses. If ownership
    is lost, stop and reread the issue.
+   After claiming, write the executor's [session details](#session-details)
+   to the issue with
+   `bd update ID --if-assignee SESSION --if-status in_progress --actor SESSION --set-metadata "awp_last_executor=DETAILS"`
+   and add a short claim comment. Update the metadata and comment if the
+   active model or reasoning settings change.
 2. Tell the user the ID and begin authorized, unblocked work in the same
    session. For delegated work, the Project Manager finds or creates the
    issue, checks readiness and ownership, and follows the [delegation rules](delegation.md)
@@ -44,8 +50,10 @@ live. Complete any pending migration before treating the Beads queue as complete
    result, at meaningful milestones, when blocked, and before handoff. Write
    notes as work progresses, while there is still session capacity. Record
    what changed, the repository and branch or worktree, important files,
-   checks that passed, and the next concrete step. Keep chat transcripts,
-   raw logs, and file contents out of comments.
+   and where to find uncommitted work. Include checks run and their results,
+   decisions or constraints that affect the next step, remaining acceptance
+   checks, and the next concrete action. Keep chat transcripts, raw logs,
+   and file contents out of comments.
    For a task dependency use `bd dep add WAITING_ID PREREQUISITE_ID`.
    For an external blocker, record the reason and unblock condition in a comment
    and set the issue to `blocked`. Clear the blocker and restore the appropriate
@@ -53,6 +61,20 @@ live. Complete any pending migration before treating the Beads queue as complete
 4. After verifying the acceptance criteria, record the outcome and checks
    and close with `bd close ID --reason "Outcome and checks"`. Save durable
    decisions in their [owning docs](memory.md) and link to them from the issue.
+
+## Session details
+
+Start every task comment with the author's session ID, executor, exact
+provider-reported model ID or version, and configured reasoning effort or
+mode. Include other execution settings only when they affect the work.
+Record the settings actually used. If the runtime exposes only a model
+alias, record it as an alias and mark the exact version unknown. Mark any
+unavailable setting as unknown.
+
+`awp_last_executor` carries the same details for the last session that claimed
+the issue. Read it with `bd show ID --json`. The assignee identifies the
+current owner. Keep previous sessions' details in their claim and progress
+comments.
 
 ## Hand off and resume
 
