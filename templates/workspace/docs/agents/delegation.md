@@ -56,20 +56,50 @@ and can authorize it for this task. Saved workspace choices apply otherwise.
 Save a new choice only when the user asks. Use existing tool permissions in
 every case. If no suitable choice is authorized, work in the primary session.
 
-Compare eligible executors with doing the work directly. Use the least costly
-reliable model and supported effort for the job, factoring in time, context
-transfer, verification, and likely retries as well as model charges. Favor
-native tools when they meet the need with less overhead. Use another provider
-or environment for a concrete benefit. Treat uncertain pricing as unknown and
-apply a hard budget through executor controls when required. Confirm that
-settings, inherited tools, and fallbacks respect the approved scope. If an
-executor cannot honor that scope, choose another or work directly.
+Compare direct work, native tools, and approved external executors. First
+filter by task fit: required tools and context, ambiguity, consequences of
+errors, and how easily the result can be verified. Use a lightweight model
+and low effort for bounded work with clear checks when it can meet them.
+Use a capable general-purpose model for routine implementation and debugging.
+Use a stronger model or higher effort when complexity, risk, or a failed
+verification warrants it. Among capable options, minimize expected total
+cost, including context, reasoning, verification, retries, and coordination.
+Choose an explicit model and supported effort where the executor exposes both.
+
+Before dispatch, check fresh, read-only quota information for shortlisted
+candidates when available through the approved environment. Match it to the
+actual provider, account or workspace, billing mode, and model bucket. Check
+all applicable windows (including five-hour and weekly limits), reset times,
+and the effect of parallel runs sharing the same allowance. For API billing,
+check available spend budget and rate limits. Treat subscription headroom
+and API spend as separate signals. Usage percentages do not translate into
+an exact token budget for a task.
+
+Use existing [Claude Code status line data](https://code.claude.com/docs/en/statusline#available-data)
+or [Codex usage status](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
+when accessible. An approved Codex App Server client can read subscription
+limits via [`account/rateLimits/read`](https://learn.chatgpt.com/docs/app-server).
+Treat missing, stale, or mismatched quota and pricing as unknown. Use
+documented sources or a current user-provided reading. Skip paid probes and
+keep live account usage out of saved executor inventory and Beads.
+
+Prefer a capable option with enough observed headroom to finish and verify.
+When headroom is low or unknown, use another permitted, capable option with
+verified capacity or bound the run to a checkpoint. Honor hard spend limits
+through executor controls. If no capable option fits, report the limiting
+window and reset time if known. On a limit error, confirm the previous run
+has stopped, then follow the [Beads handoff rules](beads.md#hand-off-and-resume)
+and continue from the checkpoint with an authorized executor or after reset.
+Keep paid overflow, credit purchases, billing-mode changes, and automatic
+fallbacks within the user's authorization.
 
 ## Dispatch and review
 
 - Give each child a unique task ID, goal, relevant project rules and sources,
   allowed tools and edit scope, expected result, and verification criteria.
   Follow the [Beads dispatch rules](beads.md). A worker claims its own issue.
+  Record the chosen provider, model, effort, and a brief reason for the choice
+  in a Beads comment. The worker records the settings actually used.
   Read-only review of an active issue returns findings to its owner.
   Include the applicable documentation language and effective `Reply language`
   in each handoff. Delegates use the reply language for user-facing output and
@@ -98,11 +128,12 @@ executor cannot honor that scope, choose another or work directly.
 
 ## Existing CLI entry points
 
-An orchestrator can invoke another CLI when permitted. For an eligible candidate,
-check `codex exec --help` or `claude --help` as needed. Codex offers `codex exec`
-with a model selector and sandbox mode. Claude Code offers `claude -p` with
-model, effort, and tool controls. Use the installed version's flags for the approved
-model and scope and pass a bounded prompt through standard input. Inspect the
-native tools separately before considering nested calls. These references are
-for capability checks when needed. [Codex CLI](https://learn.chatgpt.com/docs/non-interactive-mode)
+An orchestrator can invoke another provider's CLI when permitted. Claude Code
+can launch `codex exec` or use OpenAI's [Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc)
+with `/codex:rescue --fresh --model MODEL --effort EFFORT` for a new bounded
+handoff. Codex can launch `claude -p`. Use the installed version's help to
+check model, effort, and tool controls. Pass the Beads ID and bounded prompt
+with the delegate marker. Use a launch route only if it preserves the
+approved permissions, billing mode, and role guard. Keep handoffs scoped to
+the issue and its relevant files. [Codex CLI](https://learn.chatgpt.com/docs/non-interactive-mode)
 [Claude Code CLI](https://code.claude.com/docs/en/cli-reference)

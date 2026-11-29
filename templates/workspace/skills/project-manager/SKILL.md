@@ -36,9 +36,9 @@ Use the Beads workflow for intake, execution in the current session, and
 handoffs. An explicit research request authorizes research within its scope.
 
 When authorized research or implementation would benefit from another agent,
-use the existing [delegation rules](../../docs/agents/delegation.md). Select an
-available, permitted model and effort suited to complexity, cost, and
-verification needs. Follow the Beads dispatch rules. For read-only review of
+use the [executor selection rules](../../docs/agents/delegation.md#choose-an-executor)
+to compare permitted providers, models, reasoning effort, current quota, and
+total cost. Follow the Beads dispatch rules. For read-only review of
 an active issue, return findings to its owner. Review results before recording
 completion. Delegates follow their handoff.
 
