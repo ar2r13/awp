@@ -50,5 +50,10 @@ session. Follow the handoff and do not delegate further unless it grants
 remaining native depth. Only the session handling the user's request directly
 may discover or launch other coding CLIs.
 
+An `AWP_ROLE=worker` or `AWP_ROLE=reviewer` marker identifies a session started
+on one Beads issue with nobody waiting for a reply. Follow the
+[detached dispatch rules](docs/agents/delegation.md#detached-dispatch) and
+report only in the issue.
+
 Use the local rules for this initialized workspace. When asked to update AWP,
 read `protocol/update.md` from the owner-selected target source.

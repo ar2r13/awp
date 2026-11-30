@@ -9,7 +9,7 @@ The agent sets up the workspace and replaces the starter file with your project 
 
 For an existing workspace, select a new pinned AWP revision or local checkout and ask your agent to [update the workspace in place](protocol/update.md).
 
-Workspace agents hand clearly specified steps to native subagents on cheaper models by default, to save the orchestrating model's tokens. Other coding CLIs and providers are opt-in; see the workspace's [delegation rules](templates/workspace/docs/agents/delegation.md).
+Workspace agents hand clearly specified steps to native subagents on cheaper models by default, to save the orchestrating model's tokens. Other coding CLIs and providers are opt-in; see the workspace's [delegation rules](templates/workspace/docs/agents/delegation.md). A separate issue can also be handed to a detached worker that reports only in the issue; a launcher that supervises such runs is optional and lives outside AWP.
 
 [Beads](https://github.com/steveyegge/beads) owns project tasks and handoffs.
 Follow the [setup and migration guide](templates/workspace/docs/agents/beads-setup.md)

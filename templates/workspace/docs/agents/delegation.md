@@ -27,6 +27,12 @@ discovers or launches another coding CLI, even from the same workspace. Keep
 executor selection and cross-provider launches in the orchestrator. A delegate
 that needs another provider returns the request to the orchestrator.
 
+A session whose prompt starts with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` was
+started on one Beads issue with nobody waiting for its reply. It follows
+[Detached dispatch](#detached-dispatch). It may hand steps of its issue to
+native subagents as an orchestrator would, and it never launches another coding
+CLI or another detached run.
+
 ## Set up delegation once
 
 When an external executor or the top tier first looks worthwhile, or the user
@@ -38,7 +44,7 @@ for reuse. If the user declines, continue directly. Skip this setup at bootstrap
 After approval, inspect native agent tools exposed by the session. For local
 executors, check `PATH` with `command -v` and look in standard application, user
 bin, and package-manager install locations for the OS. Look for known tools such
-as `codex`, `claude`, and `gemini` and recognize other coding-agent launchers in
+as `codex`, `claude`, `gemini`, and `agy` and recognize other coding-agent launchers in
 those locations. The user may supply another name or path. Use version and help
 output, model pickers, and installed model runtimes' listing commands where
 available. An installed CLI, an installed local model, and a provider model
@@ -138,11 +144,151 @@ fallbacks within the user's authorization.
   only take smaller, distinct subtasks. Use native tool restrictions where
   supported to disable delegation in leaf sessions. The orchestrator owns the
   total allocation across concurrent branches.
-- Track each run until it completes, fails, or is stopped. Check its status and
+- Track each run whose result returns to this session until it completes,
+  fails, or is stopped. Check its status and
   edits before retrying. Stop a stalled run before reassigning its write scope.
   Collect a concise result, evidence, checks, and unresolved issues. Verify
   consequential claims and changes before integrating them. Avoid repeating the
-  delegated investigation in the primary session.
+  delegated investigation in the primary session. A
+  [detached run](#detached-dispatch) is not tracked or reviewed by the session
+  that started it.
+
+## Detached dispatch
+
+Detached dispatch is opt-in. Use it only when the user asks for it in the
+current prompt (to start or launch issues, run them in the background, or hand
+them to a detached worker), or when `.local/agents/delegation.md` records it as
+the workspace default for separate issues. Otherwise do the work in this
+session and delegate steps to native subagents as usual; never start a
+detached run on your own initiative.
+
+It suits a separate issue whose result this conversation does not need.
+The issue is the whole brief and the only record. The session that starts the
+run writes the issue, starts the executor, tells the user the ID, and is done:
+it does not wait, collect a report, or review the result. Any later session
+reads the outcome from Beads. This avoids a cheaper orchestrator spending
+tokens to supervise and second-guess a stronger executor.
+
+Steps of the orchestrator's own issue and anything the conversation needs back
+still go to native subagents under "Dispatch and review".
+
+### Make the issue startable
+
+Before starting a run, the issue carries:
+
+- the outcome the user asked for, in their terms, with constraints they stated;
+- acceptance criteria the worker can check itself, with the command or
+  observation for each where one exists;
+- a `module:NAME` label for each module it changes. Two issues sharing a module
+  label are not run at the same time. An issue that reshapes a module blocks
+  the others in it with `bd dep add`;
+- its kind, by the [task kinds](#task-kinds) below;
+- for work that needs a second look, the `needs-review` label and
+  `review_executor` metadata.
+
+Leave the rest of the context to the worker: it has the same code and
+documents and gathers what it needs. Do not paste files or research into the
+issue.
+
+Add `needs-review` only where a mistake is costly or the acceptance criteria
+cannot be checked mechanically: changes to module boundaries or public
+interfaces, data migrations, and security-sensitive code. Give the review to a
+model at or above the worker's tier, preferably from another provider. Routine
+work closes on the worker's own checks.
+
+### Task kinds
+
+The kind of a detached issue decides which executors suit it. Mark it with one
+label; an issue with none is implementation work.
+
+- `research`: finding and weighing information, with a written answer.
+- `design`: interface design, layouts, and mockups.
+- `open-ended`: unclear or exploratory work where the approach itself has to
+  be found. Use it only when the task warrants a top-tier model, and record
+  the reason in the issue.
+- no kind label: implementation from a settled description.
+
+Detached issues are sized by model tier, not by model:
+
+- `top`: the strongest model each provider offers. For `open-ended` work, or
+  when the user asks for it.
+- `work`: the main model one step below the top. The default.
+- `fast`: a quicker, cheaper model. For implementation whose description
+  already settles what to change, where, and how to check it.
+
+For an issue with no kind label, judge the tier from how complete the issue
+and the available documentation are: the more is left for the worker to work
+out, the higher the tier. Record a tier other than `work` in `dispatch_tier`
+metadata. Never raise reasoning effort above the level the user's saved
+profiles set.
+
+Which providers and models fill each tier, and which provider each kind
+prefers, is the user's choice, not a project rule. Read it from
+`.local/agents/delegation.md`, then from the user's private
+`~/.awp/executors.md`. Record a preference there when the user asks to save
+one. With no preference saved, use [Choose an executor](#choose-an-executor).
+
+If a launcher routes by these labels, set the kind and tier and leave
+`dispatch_executor` unset so the launcher picks and balances executors. Set
+`dispatch_executor` only when the user names an executor for this issue, or
+when there is no launcher. If the preferred executor for a kind cannot run
+detached, for example because it needs a tool only an interactive session has,
+do that work in an interactive session instead.
+
+These preferences apply to detached runs. Native subagents keep the tiers in
+the [working rules](workflow.md#delegation).
+
+### Start the run
+
+A launcher is an optional program outside AWP that starts and supervises
+detached runs. If `.local/agents/delegation.md` records one, use its command
+and add its queue label (`dispatch` by default) so its watchdog can restart the
+issue. A profile the user configured in the launcher is their permission for
+that executor and model. A launcher that fits AWP:
+
+- claims the issue under a new session ID, exports it to the executor as
+  `BEADS_ACTOR`, and writes `awp_last_executor`;
+- renews the lease while the executor's process is alive and stops the process
+  on a timeout;
+- if the process ends with the issue still claimed, comments with the exit
+  status and log location and releases the claim;
+- waits between retries and sets the issue to `blocked` after repeated failed
+  runs.
+
+Without a launcher, start the permitted CLI yourself as a process that outlives
+this session, with output sent to a log file under `.local/` and not returned
+to you. Start its prompt with `AWP_ROLE=worker`, the issue ID, and the workspace
+path. The worker then claims the issue and renews its own lease by the
+[Beads rules](beads.md#start-update-and-finish). A run that dies leaves a lease
+that expires; any session can pick the issue up with the
+[resume rules](beads.md#hand-off-and-resume).
+
+### Worker
+
+- Read `bd show ID` and its comments, then the documents and code the work
+  needs. If `BEADS_ACTOR` is set and `bd show ID` reports its value as the
+  assignee, it is your session ID and a launcher holds the claim for you: do
+  not claim or renew. Otherwise claim and renew as usual.
+- Do not ask the session that filed the issue for clarification; nobody is
+  there. Make reasonable reversible choices and record them. For a decision
+  only the user can make, record the question, set the issue to `blocked`, and
+  stop.
+- Comment as the [Beads rules](beads.md#start-update-and-finish) describe, so
+  that a different agent could continue from the issue alone if this run stops.
+- When every acceptance criterion is verified, record the checks and results.
+  Without `needs-review`, close the issue. With it, add the `review` label,
+  remove `dispatch` if present, and release the claim with the planned-handoff
+  command.
+- Write no final report beyond the issue.
+
+### Reviewer
+
+A session started with `AWP_ROLE=reviewer` on an issue labelled `review` checks
+the recorded work against the acceptance criteria. It does not edit project
+files. It records findings in a comment. If the work passes, it removes the
+`review` and `needs-review` labels and closes the issue. If not, it records
+what must change, removes `review`, adds `dispatch` if a launcher queue is in
+use, and releases the claim.
 
 ## Existing CLI entry points
 

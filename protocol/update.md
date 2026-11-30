@@ -25,7 +25,7 @@ last fully updated.
    path is free. Treat a missing old workspace file as a possible local removal.
 3. Compare root and documentation-map templates for applicable shared rules and
    routing changes, including language rules, the delegate-by-default rule and
-   the delegate role guard, Beads, and the Project Manager skill. Apply those changes in place, keeping project
+   the delegate, worker, and reviewer role guards, Beads, and the Project Manager skill. Apply those changes in place, keeping project
    text, links, and any recorded reply language. If the reply language is unset,
    follow the root template's rule.
    Preserve the brief, vision, architecture, module instructions, imported

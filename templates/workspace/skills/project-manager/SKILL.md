@@ -19,8 +19,9 @@ Search for related and active issues before making changes. For each request:
 - **Addition.** Update the matching issue or append evidence or clarification.
   If it is active, coordinate scope or acceptance changes with its owner.
 - **Research item.** Record the question, constraints, and evidence or decision
-  expected. Use a task with a `research` label unless the workspace already has
-  a convention. File separate implementation work if the outcome warrants it.
+  expected. Use a task with the `research`
+  [kind label](../../docs/agents/delegation.md#task-kinds) unless the workspace
+  already has a convention. File separate implementation work if the outcome warrants it.
 - **Priority change.** Resolve the intended ID and use `bd update ID --priority P`.
   Check the effects on related work and surface conflicts with active work.
 
@@ -41,8 +42,17 @@ coding CLI, another provider, or the top model tier, use the
 [executor selection rules](../../docs/agents/delegation.md#choose-an-executor)
 to compare permitted providers, models, reasoning effort, current quota, and
 total cost. Follow the Beads dispatch rules. For read-only review of
-an active issue, return findings to its owner. Review results before recording
-completion. Delegates follow their handoff.
+an active issue, return findings to its owner. Review results that return to
+this session before recording completion. Delegates follow their handoff.
+
+Only when the user asks to start or launch a separate issue, or the workspace
+records detached dispatch as its default, and this conversation does not
+need its result, use [detached dispatch](../../docs/agents/delegation.md#detached-dispatch):
+make the issue startable, including its
+[kind and tier](../../docs/agents/delegation.md#task-kinds), start the run, report the
+ID, and stop. Do not wait
+for the run, review its result, or repeat its work. The worker closes the issue
+or hands it to a reviewer itself.
 
 ## Status
 
@@ -50,5 +60,7 @@ On request, query Beads for current work, upcoming priorities, and ready work.
 Check both dependency blockers (`bd blocked`) and explicit blockers
 (`bd list --status blocked`). Use `bd stats` if counts are useful. Keep lists
 bounded, deduplicate by ID, include owners where useful, and open individual
-issues only to explain a blocker or next action. Indicate when results are
+issues only to explain a blocker or next action. For detached runs, report
+issues waiting under the `review` label and blocked issues whose last comment
+is a worker's question or a launcher's failure notice. Indicate when results are
 partial or sync is unverified. Keep the overview in the reply.

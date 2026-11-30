@@ -16,7 +16,8 @@ Use the root and target module instructions. Follow links from the
   several summaries or append a session diary.
 - Read [memory.md](memory.md) before saving durable context.
 - In the primary session, delegate by the [rules below](#delegation).
-  Delegates follow their handoff.
+  Delegates follow their handoff. Detached workers and reviewers follow
+  [detached dispatch](delegation.md#detached-dispatch).
 - Read [collaboration.md](collaboration.md) when another agent's work overlaps or
   when coordinating concurrent tasks. No mandatory multi-agent ceremony for solo work.
 - Protocol source links are provenance. Do not fetch updates during ordinary work.

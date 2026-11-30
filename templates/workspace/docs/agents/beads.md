@@ -47,7 +47,12 @@ live. Complete any pending migration before treating the Beads queue as complete
    finds or creates the issue, checks readiness and ownership, and follows the
    [delegation rules](delegation.md) to launch a permitted executor with the
    ID, scope, and acceptance criteria. The executor claims under its own
-   session ID so the issue shows the actual executor.
+   session ID so the issue shows the actual executor. If a launcher started
+   the executor with `BEADS_ACTOR` set and the issue's assignee equals that
+   value, it is the executor's session ID and the launcher holds the claim
+   and its lease: use it as the actor and skip
+   the claim, heartbeat, and `awp_last_executor` write. A
+   [detached run](delegation.md#detached-dispatch) reports only in the issue.
 3. Add a few lines with `bd comments add ID "…"` after the first verified
    result, at meaningful milestones, when blocked, and before handoff. Write
    notes as work progresses, while there is still session capacity. Record
