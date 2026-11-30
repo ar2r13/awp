@@ -61,6 +61,9 @@ Check both dependency blockers (`bd blocked`) and explicit blockers
 (`bd list --status blocked`). Use `bd stats` if counts are useful. Keep lists
 bounded, deduplicate by ID, include owners where useful, and open individual
 issues only to explain a blocker or next action. For detached runs, report
-issues waiting under the `review` label and blocked issues whose last comment
-is a worker's question or a launcher's failure notice. Indicate when results are
+issues waiting under the `review` label, open questions from `bd gate list`
+with the issue each one blocks, and blocked issues whose last comment is a
+launcher's failure notice. When the user answers a question, record the answer
+and resolve the gate by the
+[Beads rules](../../docs/agents/beads.md#questions-for-the-user). Indicate when results are
 partial or sync is unverified. Keep the overview in the reply.

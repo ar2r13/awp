@@ -65,6 +65,8 @@ live. Complete any pending migration before treating the Beads queue as complete
    For an external blocker, record the reason and unblock condition in a comment
    and set the issue to `blocked`. Clear the blocker and restore the appropriate
    status when work can resume.
+   For a decision only the user can make, when nobody is there to answer,
+   follow [Questions for the user](#questions-for-the-user).
 4. After verifying the acceptance criteria, record the outcome and checks
    and close with `bd close ID --reason "Outcome and checks"`. Save durable
    decisions in their [owning docs](memory.md) and link to them from the issue.
@@ -83,13 +85,34 @@ the issue. Read it with `bd show ID --json`. The assignee identifies the
 current owner. Keep previous sessions' details in their claim and progress
 comments.
 
+## Questions for the user
+
+A session that cannot ask the user directly parks the question on a gate. A
+gate is a Beads issue that blocks another one: while it is open, the blocked
+issue stays out of `bd ready`, and nothing has to restore a status afterwards.
+
+- To ask: add a comment with the question, the options considered, and what
+  each would change. Create the gate with
+  `bd gate create --type=human --blocks ID --reason "QUESTION" --actor SESSION`,
+  then release the claim as in a planned handoff and stop.
+- To answer: the session that has the user's answer adds it to the blocked
+  issue as a comment, then runs `bd gate resolve GATE --reason "ANSWER"`. The
+  issue is ready again for any session or launcher queue.
+- `bd gate list` shows the open questions. In `bd show ID` a gate appears under
+  the issue's dependencies.
+
+Use only human gates. Timer and GitHub gates close only when something runs
+`bd gate check`, which AWP does not schedule.
+
 ## Hand off and resume
 
 - For a planned handoff, the outgoing session records progress, stops editing,
   and releases its claim with
-  `bd update ID --assignee "" --status open --if-assignee SESSION --if-status in_progress --actor SESSION`.
-  If blocked, clear the assignee with the same ownership guard and
-  `--if-status blocked`, keeping the blocked status. Give the next session the ID.
+  `bd unclaim ID --if-assignee SESSION --actor SESSION`. The release happens
+  only while that session still holds the issue; a nonzero exit means the
+  claim has moved or the issue is closed, so reread the issue. If blocked, use
+  `bd update ID --assignee "" --if-assignee SESSION --if-status blocked --actor SESSION`
+  instead, which keeps the blocked status. Give the next session the ID.
 - After an unexpected stop, use `bd reclaim --id ID` on the store that granted
   the lease. Let Beads enforce expiry and its grace period. Reread the issue
   and keep an active owner's assignment. If recovery is unavailable, report

@@ -10,7 +10,8 @@ the workspace. JSONL is for interchange, including legacy Beads imports.
 1. Check `bd version` and `bd where`. If `bd` is unavailable, report setup as
    pending and use [upstream installation instructions](https://github.com/gastownhall/beads/blob/main/docs/getting-started/installation.md)
    when installation is authorized. Use a version with atomic claims, guarded
-   updates, heartbeat, and ID-scoped reclaim (verified with 1.3.4). Check that
+   updates, guarded unclaim, heartbeat, ID-scoped reclaim, and gates (verified
+   with 1.3.4). Check that
    the detected path and project match the intended workspace before use. A
    module database, global store,
    or an empty clone does not establish the workspace's task history. Beads and

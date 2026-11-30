@@ -178,7 +178,8 @@ Before starting a run, the issue carries:
 
 - the outcome the user asked for, in their terms, with constraints they stated;
 - acceptance criteria the worker can check itself, with the command or
-  observation for each where one exists;
+  observation for each where one exists. `bd lint ID` must pass: it reports a
+  missing acceptance criteria section, not the quality of the criteria;
 - a `module:NAME` label for each module it changes. Two issues sharing a module
   label are not run at the same time. An issue that reshapes a module blocks
   the others in it with `bd dep add`;
@@ -271,8 +272,10 @@ that expires; any session can pick the issue up with the
   not claim or renew. Otherwise claim and renew as usual.
 - Do not ask the session that filed the issue for clarification; nobody is
   there. Make reasonable reversible choices and record them. For a decision
-  only the user can make, record the question, set the issue to `blocked`, and
-  stop.
+  only the user can make, park it on a gate as
+  [Questions for the user](beads.md#questions-for-the-user) describes, and
+  stop. The issue keeps its queue label and becomes ready again when the gate
+  is resolved.
 - Comment as the [Beads rules](beads.md#start-update-and-finish) describe, so
   that a different agent could continue from the issue alone if this run stops.
 - When every acceptance criterion is verified, record the checks and results.
