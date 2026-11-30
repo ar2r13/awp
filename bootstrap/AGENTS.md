@@ -2,7 +2,7 @@
 
 Status: UNINITIALIZED
 Protocol: AWP 0.1
-Protocol base: https://raw.githubusercontent.com/ar2r13/awp/b707d4ee6a934749efb9b45c74f1546f6e628972
+Protocol base: https://raw.githubusercontent.com/ar2r13/awp/5a2db37b4e4c1a735c40757f9ee380135c411c5b
 
 This is the only file needed to start a new workspace. The base above must be
 an owner-selected absolute local directory or an HTTPS raw GitHub repository URL
