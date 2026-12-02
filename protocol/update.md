@@ -24,10 +24,14 @@ last fully updated.
    and additions. For a newly introduced rule, add it and link it only when the
    path is free. Treat a missing old workspace file as a possible local removal.
 3. Compare root and documentation-map templates for applicable shared rules and
-   routing changes, including language rules, the delegate-by-default rule and
-   the delegate, worker, and reviewer role guards, Beads, and the Project Manager skill. Apply those changes in place, keeping project
-   text, links, and any recorded reply language. If the reply language is unset,
-   follow the root template's rule.
+   routing changes. Apply the root reply rule and the link to the agent
+   communication language rules in place. The update to the local delegation
+   guide in step 2 carries the English rule for agent-to-agent communication.
+   Preserve the workspace's documentation language and any recorded
+   `Reply language` value. If the reply language is unset, follow the root
+   template's rule. Apply other shared changes in place, including the
+   delegate-by-default rule, the delegate, worker, and reviewer role guards,
+   Beads, and the Project Manager skill. Keep project text and links.
    Preserve the brief, vision, architecture, module instructions, imported
    standards, local permissions, and existing Beads configuration and data.
    If the owner requests profile changes, review

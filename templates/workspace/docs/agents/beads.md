@@ -6,6 +6,9 @@ root, use `bd where` to confirm the selected store. See [setup](beads-setup.md)
 if the CLI is missing, the store is unavailable, or legacy task state is still
 live. Complete any pending migration before treating the Beads queue as complete.
 
+Follow the [language rules for agent communication](delegation.md#language)
+when writing issue briefs, progress notes, and handoffs for other agents.
+
 ## Find work
 
 - For a known ID, start with `bd show ID`. Otherwise use

@@ -16,6 +16,23 @@ give the brief, and record the model in one task comment as described under
 external coding CLIs, other providers, and the top model tier. Read the rest of
 this guide before using those, or when the user asks to configure delegation.
 
+## Language
+
+Write all communication between agents in English. This includes briefs,
+prompts, progress updates, clarifications, questions, reviews, and reports for
+native subagents, external delegates, detached workers and reviewers, and
+authorized nested delegates. Use English for records written for other agents,
+including Beads issue briefs, comments, handoff notes, and review findings.
+Keep quoted user text, exact identifiers, and source material in their original
+form where needed.
+
+State the applicable project documentation language and the effective
+user-facing `Reply language` separately in each handoff. Use the project
+documentation language when editing its docs. Determine the effective
+`Reply language` using the root `AGENTS.md` and use it for messages addressed
+to the user. Delegates use the settings supplied in their handoff and pass
+both on with any authorized nested handoff.
+
 ## Session roles
 
 The session handling the user's request directly is the orchestrator. Start
@@ -125,9 +142,8 @@ fallbacks within the user's authorization.
   reason for the choice in a Beads comment. The worker records the settings
   actually used.
   Read-only review of an active issue returns findings to its owner.
-  Include the applicable documentation language and effective `Reply language`
-  in each handoff. Delegates use the reply language for user-facing output and
-  pass both language requirements on in any authorized nested handoff.
+  Follow the [language rules](#language) for each handoff and subsequent
+  communication.
   Share the minimum context with the approved provider and environment. Include
   the revision and file mapping for remote work and verify any returned patch
   against the intended base. Keep credentials and unrelated workspace data out
@@ -176,7 +192,10 @@ still go to native subagents under "Dispatch and review".
 
 Before starting a run, the issue carries:
 
-- the outcome the user asked for, in their terms, with constraints they stated;
+- the outcome and constraints the user stated, preserving their exact wording
+  when needed under the [language rules](#language);
+- the project documentation language and effective `Reply language` for both
+  the worker and any later reviewer;
 - acceptance criteria the worker can check itself, with the command or
   observation for each where one exists. `bd lint ID` must pass: it reports a
   missing acceptance criteria section, not the quality of the criteria;
@@ -259,7 +278,8 @@ that executor and model. A launcher that fits AWP:
 Without a launcher, start the permitted CLI yourself as a process that outlives
 this session, with output sent to a log file under `.local/` and not returned
 to you. Start its prompt with `AWP_ROLE=worker`, the issue ID, and the workspace
-path. The worker then claims the issue and renews its own lease by the
+path. Use the issue's brief and language settings for the handoff. The worker
+then claims the issue and renews its own lease by the
 [Beads rules](beads.md#start-update-and-finish). A run that dies leaves a lease
 that expires; any session can pick the issue up with the
 [resume rules](beads.md#hand-off-and-resume).
@@ -287,7 +307,8 @@ that expires; any session can pick the issue up with the
 ### Reviewer
 
 A session started with `AWP_ROLE=reviewer` on an issue labelled `review` checks
-the recorded work against the acceptance criteria. It does not edit project
+the recorded work against the acceptance criteria. Use the issue's language
+settings when handing it to the reviewer. The reviewer does not edit project
 files. It records findings in a comment. If the work passes, it removes the
 `review` and `needs-review` labels and closes the issue. If not, it records
 what must change, removes `review`, adds `dispatch` if a launcher queue is in

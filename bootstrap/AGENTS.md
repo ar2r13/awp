@@ -10,7 +10,8 @@ pinned to a full commit SHA, without a trailing slash.
 
 ## Initialize
 
-Reply in the language of the user's first prompt unless they request another.
+Reply in the language of the user's current request unless they request another
+reply language or have set an explicit ongoing reply preference.
 Carry the language rules and ongoing `Reply language` preference into the
 initialized workspace's root `AGENTS.md`.
 Default to English for project documentation, following any user requirement
@@ -22,8 +23,8 @@ or established convention for the intended readers.
    are complete and their local links resolve, write the project entry from that
    context without fetching the protocol.
    Record `INITIALIZED`, the protocol version and source, and link the local map
-   and working rules as references to read when needed. Include the Beads and
-   Project Manager routing from the local documentation map, then follow the
+   and working rules as references to read when needed. Include the local agent
+   communication language rules, Beads, and Project Manager routing. Follow the
    local Beads setup guide before tracking work. Run the remaining bootstrap
    steps only if the workspace is incomplete, preserving existing work.
 2. If the base is still unconfigured, ask the user for the protocol location.

@@ -28,10 +28,16 @@ or established convention for the intended readers.
 
 Reply language: {{USER_REPLY_LANGUAGE}}
 
-Use the recorded language for all user-facing replies and updates. In the
-session handling the user directly, infer it from their first prompt if unset
-and record it here. Update the entry when the user asks to change their reply
-language. Apply one-off requests only to the requested reply or task.
+For replies and updates addressed to the user, use the language they request
+for the reply or task, then any explicit ongoing reply preference, then the
+language of the current request. Use the recorded language if the request's
+language is unclear. If the entry is unset, record the language inferred from
+the user's first clear prompt or their explicit ongoing preference. Update the
+entry when the user changes their ongoing preference. Apply one-off requests
+only to the requested reply or task.
+
+Follow the [language rules for agent communication](docs/agents/delegation.md#language)
+when coordinating work with other agents.
 
 Delegate by default. In the session handling the user's request directly,
 before each step of a task, ask whether a brief for it would be shorter than the
