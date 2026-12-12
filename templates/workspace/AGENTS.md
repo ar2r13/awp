@@ -6,60 +6,84 @@ Protocol source: {{EXACT_PROTOCOL_BASE}}
 
 {{ONE_SENTENCE_PROJECT_PURPOSE}}
 
-Read the target module's `AGENTS.md` before changing it. Use the
-[documentation map](docs/index.md) when you need to find project context, and the
-[working rules](docs/agents/workflow.md) for guidance relevant to the task.
-
-Before starting or resuming project work, follow the
-[required Beads workflow](docs/agents/beads.md).
-For ideas, backlog changes, planning, or status, use the
-[Project Manager skill](skills/project-manager/SKILL.md).
-
 {{MODULE_LINKS_WITH_ONE_LINE_RESPONSIBILITIES}}
 
-Use confirmed requirements; keep proposals and unknowns explicit. Follow existing
-style and make focused changes. Preserve other agents' and the user's work.
-Keep durable knowledge in its owning document, not in a session log.
-Agent-maintained context belongs at the workspace level, outside code repositories.
-Keep module notes in workspace `docs/modules/<module>/`, not inside the module.
+## Before work
 
-Default to English for project documentation, following any user requirement
-or established convention for the intended readers.
+Read [vision](docs/vision.md) and [architecture](docs/architecture.md) before
+working on a module, then the target module's `AGENTS.md`. The
+[documentation map](docs/index.md) lists the rest. Inspect existing work, follow
+its style, and keep the diff focused. Preserve the user's and other agents'
+work: do not reset, stash, or discard changes you did not make.
+
+## Decisions
+
+- Work from the user's current request and confirmed requirements.
+- Keep four things apart: a user requirement, a confirmed decision, a
+  reversible implementation choice, and a proposal. Never turn a suggestion or
+  an unknown into a requirement.
+- Ask only questions whose answers block the current work. Make ordinary
+  reversible choices yourself and record them as choices, not as user demands.
+- Keep unknowns explicit. A value you cannot observe, such as a command you
+  have not run or a setting your runtime does not report, is written as
+  `unknown`, never guessed.
+
+## Documentation
+
+- One fact lives in one owning document. Update that document when the fact
+  changes; correct or remove stale text instead of appending a contradicting
+  note. Recheck facts likely to have changed before relying on them.
+- Requirements go in vision, module boundaries and stack decisions in
+  architecture, and module findings, code maps, commands, and pitfalls in
+  workspace `docs/modules/<module>/`, outside code repositories. Repository
+  `AGENTS.md` files hold repository rules, not agent notes.
+- Create `docs/decisions/<topic>.md` only when a tradeoff needs its own
+  explanation, and link it from the documentation map.
+- Save a fact when it changes a future agent's action and is costly to
+  rediscover: a confirmed decision and its reason, a non-obvious constraint, a
+  verified command, a reproducible pitfall. Give the evidence or a link, so a
+  second agent can use it without the previous chat.
+- Do not save chat transcripts, session diaries, routine edits, raw tool
+  output, secrets, or a changelog. Task state lives in Beads, not in Markdown.
+- Tool-specific private notes, if useful, go in workspace
+  `.local/agents/<tool>.md`. Shared rules never depend on them or on a tool's
+  built-in memory.
+- Recording decisions and updating owning documents stay in the session that
+  talks to the user; do not hand them to a subagent.
+
+Run the relevant available checks and report what was checked and what remains
+untested.
+
+## Language
 
 Reply language: {{USER_REPLY_LANGUAGE}}
 
-For replies and updates addressed to the user, use the language they request
-for the reply or task, then any explicit ongoing reply preference, then the
-language of the current request. Use the recorded language if the request's
-language is unclear. If the entry is unset, record the language inferred from
-the user's first clear prompt or their explicit ongoing preference. Update the
-entry when the user changes their ongoing preference. Apply one-off requests
-only to the requested reply or task.
+Reply to the user in the language they ask for, else their recorded
+`Reply language`, else the language of the current request; update the entry
+when they change their ongoing preference. Write project documentation in
+English unless the user or the intended readers require otherwise. Write
+everything addressed to other agents in English.
 
-Follow the [language rules for agent communication](docs/agents/delegation.md#language)
-when coordinating work with other agents.
+## Skills
 
-Delegate by default. In the session handling the user's request directly,
-before each step of a task, ask whether a brief for it would be shorter than the
-work: the spec exists or fits in a few lines, the files and the check can be
-named, and the step does not need this conversation's context. If so, give the
-step to a native subagent of this tool on the cheapest model that does it well,
-naming the model, and do not do it yourself. Steps done one after another
-qualify as much as parallel ones: the reason is the orchestrating model's token
-cost, not speed. The test settles any doubt about whether to spawn. Native
-subagents on the lower and middle model tiers need no permission, executor
-inventory, or quota check. What stays in this session and which tier a step
-gets are in the [working rules](docs/agents/workflow.md#delegation).
+Read a skill when its trigger applies, not before.
 
-An `AWP_ROLE=delegate` marker in the task or environment identifies a delegated
-session. Follow the handoff and do not delegate further unless it grants
-remaining native depth. Only the session handling the user's request directly
-may discover or launch other coding CLIs.
+| Skill | Read when |
+| --- | --- |
+| [beads-tasks](skills/beads-tasks/SKILL.md) | Starting, resuming, updating, or handing off project work |
+| [project-manager](skills/project-manager/SKILL.md) | The user brings ideas or bugs, or asks to plan, reprioritize, start selected work, or report status |
+| [delegate-step](skills/delegate-step/SKILL.md) | A step could be handed to a subagent with a brief of a few lines |
+| [external-executors](skills/external-executors/SKILL.md) | The user asks for another coding CLI, another provider, or the top model tier, or to set up delegation |
+| [detached-dispatch](skills/detached-dispatch/SKILL.md) | The user asks to run an issue in the background, or the prompt starts with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` |
 
-An `AWP_ROLE=worker` or `AWP_ROLE=reviewer` marker identifies a session started
-on one Beads issue with nobody waiting for a reply. Follow the
-[detached dispatch rules](docs/agents/delegation.md#detached-dispatch) and
-report only in the issue.
+Delegate by default: a step that a short brief can settle goes to a subagent
+through `delegate-step`. If the tool has no subagents, or Beads is unavailable,
+work directly and say so.
 
-Use the local rules for this initialized workspace. When asked to update AWP,
-read `protocol/update.md` from the owner-selected target source.
+A prompt that starts with `AWP_ROLE=delegate` is a delegated session: follow its
+handoff, launch no other coding CLI, and use subagents only if the handoff
+grants remaining native depth.
+
+Use the local rules for this initialized workspace. Protocol source links are
+provenance; do not fetch updates during ordinary work. When asked to update
+AWP, read `protocol/update.md` from the owner-selected target source.

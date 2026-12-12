@@ -17,16 +17,12 @@ docs/
   brief.md                # original description above
   vision.md               # notes; no invented registration or synchronization
   architecture.md         # client + api; framework choice remains open
-  agents/
-    workflow.md
-    memory.md
-    collaboration.md
-    delegation.md
-    beads.md              # task store rules
-    beads-setup.md        # connect or initialize the task store
 skills/
+  beads-tasks/            # task store rules, handoffs, gates, setup
   project-manager/
-    SKILL.md              # project-manager skill
+  delegate-step/
+  external-executors/
+  detached-dispatch/      # SKILL.md, worker.md, reviewer.md
 client/
   AGENTS.md               # TypeScript; commands not configured yet
 api/

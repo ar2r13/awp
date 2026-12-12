@@ -49,12 +49,15 @@ Use these source files and destinations:
 | `templates/workspace/docs/vision.md` | `docs/vision.md` |
 | `templates/workspace/docs/architecture.md` | `docs/architecture.md` |
 | `templates/workspace/docs/brief.md` + user's description | `docs/brief.md` |
-| `templates/workspace/docs/agents/workflow.md` | `docs/agents/workflow.md` |
-| `templates/workspace/docs/agents/memory.md` | `docs/agents/memory.md` |
-| `templates/workspace/docs/agents/collaboration.md` | `docs/agents/collaboration.md` |
-| `templates/workspace/docs/agents/delegation.md` | `docs/agents/delegation.md` |
-| `templates/workspace/docs/agents/beads.md` | `docs/agents/beads.md` |
-| `templates/workspace/docs/agents/beads-setup.md` | `docs/agents/beads-setup.md` |
+| `templates/workspace/skills/beads-tasks/SKILL.md` | `skills/beads-tasks/SKILL.md` |
+| `templates/workspace/skills/beads-tasks/gates.md` | `skills/beads-tasks/gates.md` |
+| `templates/workspace/skills/beads-tasks/handoff.md` | `skills/beads-tasks/handoff.md` |
+| `templates/workspace/skills/beads-tasks/setup.md` | `skills/beads-tasks/setup.md` |
+| `templates/workspace/skills/delegate-step/SKILL.md` | `skills/delegate-step/SKILL.md` |
+| `templates/workspace/skills/detached-dispatch/SKILL.md` | `skills/detached-dispatch/SKILL.md` |
+| `templates/workspace/skills/detached-dispatch/reviewer.md` | `skills/detached-dispatch/reviewer.md` |
+| `templates/workspace/skills/detached-dispatch/worker.md` | `skills/detached-dispatch/worker.md` |
+| `templates/workspace/skills/external-executors/SKILL.md` | `skills/external-executors/SKILL.md` |
 | `templates/workspace/skills/project-manager/SKILL.md` | `skills/project-manager/SKILL.md` |
 | `templates/module/AGENTS.md` | Each selected module's `AGENTS.md` |
 | `templates/workspace/AGENTS.md` | Root `AGENTS.md`, written when workspace setup is complete |
@@ -62,11 +65,12 @@ Use these source files and destinations:
 Fill templates with the actual project context and remove unused sections and
 unresolved braces. Set `Reply language` in the root entry from the user's first
 prompt or their latest explicit ongoing preference. Leave the field empty if
-the language is unclear. Copy the agent rules and skill as written where absent.
-Their relative links are designed for their destination.
-The templates make native subagents on the lower and middle model tiers the
-default. External executors are optional: bootstrap only copies the reference
-and leaves executor discovery and permissions to tasks that need them.
+the language is unclear. Copy the skills as written where absent;
+their relative links are designed for their destination. The root `AGENTS.md`
+routes to them through its skills table. If the owner wants a tool to discover
+them natively (Claude Code reads `.claude/skills/`), link that folder to
+`skills/` only with their approval. Executor discovery and permissions are left
+to tasks that need them.
 
 For each module, include only applicable guidance from its selected profile in
 its local instructions. If the user selected additional standards, read and
@@ -100,7 +104,7 @@ Before replacing the root entry, verify:
 Write the generated root immediately after these workspace checks, before
 implementation, application tests, or browser validation. `INITIALIZED` marks
 the workspace instructions as complete. Follow the local
-`docs/agents/beads-setup.md` to connect or initialize the workspace task store
-before starting requested project work. Use the installed CLI within the trust
-boundaries. If setup is pending, report it separately from workspace
-initialization and follow the local Beads rules for unavailable tracking.
+`skills/beads-tasks/setup.md` to connect or initialize the workspace task store.
+Use the installed CLI within the trust boundaries. If setup is pending, report
+it separately from workspace initialization and continue the requested work by
+the local Beads rules for an unavailable store.

@@ -1,0 +1,94 @@
+---
+name: beads-tasks
+description: Find, claim, update, and close project tasks in Beads, the workspace task store. Use when starting, resuming, updating, or finishing project work. handoff.md covers releasing and resuming, gates.md questions for the user, setup.md installing or connecting the store.
+---
+
+# Project tasks in Beads
+
+Beads owns tasks, priorities, dependencies, assignments, progress, and
+handoffs. Use one workspace store from every module and worktree; run `bd`
+from the workspace root and confirm the store with `bd where`. Write issues and
+comments in English. Use `bd COMMAND --help` for version-specific syntax.
+
+Questions and discussions without a request to do work need no issue.
+
+## If Beads is unavailable
+
+If `bd` is missing or the store does not answer, tell the user and do the
+requested work without an issue. Keep no task state in Markdown and never
+invent an issue ID. Follow [setup.md](setup.md) when the user wants the store
+fixed, and file the issue once it works.
+
+## Find the issue
+
+- For a known ID, start with `bd show ID`. Otherwise search:
+  `bd search "specific terms" --status open,in_progress,blocked,deferred --limit 10`.
+  Open only plausible matches. Load comments and dependencies only when the
+  task needs them.
+- Reuse an issue for the same outcome. Recheck before creating; a search does
+  not reserve anything, so when several sessions take intake, one creates the
+  issues for overlapping scope.
+- If none fits, create one with the goal, material constraints, and acceptance
+  criteria. Leave filing and planning requests queued without claiming them.
+- Consult closed issues only for a requested ID or prior work the task needs.
+  Keep closed issues closed and respect active assignments.
+
+## Claim
+
+Check dependencies, open gates, and the current assignee first. Look at active
+issues that touch the same files; a claim reserves one issue, not files, so
+coordinate with the other owner before editing overlapping files.
+
+```sh
+bd update ID --claim --actor SESSION
+```
+
+`SESSION` is the session ID your tool exposes. If it exposes none, create one
+once as `TOOL-YYYYMMDD-HHMMSS` in UTC and use it for every write in this
+session. If the claim fails, reread the issue and coordinate with its owner.
+
+Add a claim comment that starts with your session details: session ID, tool,
+model ID as the runtime reports it, and reasoning effort or mode. Write
+`unknown` for anything the runtime does not report; write a model alias as an
+alias. Tell the user the ID, then begin.
+
+Renew the lease with `bd heartbeat ID --actor SESSION` whenever you add a
+progress comment and before a long-running command. Beads enforces the lease
+length. If you lose ownership, stop and reread the issue.
+
+Keep one owner per issue. Native subagents doing steps of your issue work under
+your claim. Independent parallel work gets child issues.
+
+## Update
+
+Add a few lines with `bd comments add ID "…"` after the first verified result,
+at milestones, when blocked, and before handoff, while you still have capacity.
+Record what changed, the repository and branch or worktree, where uncommitted
+work is, checks and results, decisions that affect the next step, remaining
+acceptance checks, and the next action. No transcripts, raw logs, or file
+contents.
+
+- A prerequisite task: `bd dep add WAITING_ID PREREQUISITE_ID`.
+- A decision only the user can make, or a blocker someone outside must clear:
+  a [gate](gates.md).
+
+## Finish
+
+After verifying the acceptance criteria:
+
+```sh
+bd close ID --reason "Outcome and checks"
+```
+
+Save durable decisions in their owning documents, as the root `AGENTS.md`
+says, and link them from the issue.
+
+## Concurrent work
+
+- Prefer separate modules or files. For concurrent edits in one repository,
+  use separate branches or worktrees; worktrees do not coordinate separate
+  module repositories.
+- Claims work only on one shared database. Where agents use separate
+  databases synced through a Dolt remote, assign nonoverlapping issues and
+  files before dispatch.
+- To take over a task, follow [handoff.md](handoff.md).

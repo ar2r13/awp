@@ -1,0 +1,29 @@
+# Hand off and resume
+
+## Planned handoff
+
+Record progress in a comment, stop editing, and release the claim:
+
+```sh
+bd unclaim ID --if-assignee SESSION --actor SESSION
+```
+
+A nonzero exit means the claim moved or the issue is closed: reread the issue.
+Give the next session the ID.
+
+## After an unexpected stop
+
+Run `bd reclaim --id ID` on the store that granted the lease. Beads enforces
+expiry and its grace period. Reread the issue and keep an active owner's
+assignment. If recovery is unavailable, report it and coordinate with the
+owner or store operator.
+
+## Resume by ID
+
+Read `bd show ID` and the latest `bd comments ID`. Check the current files, Git
+status, and diff in the recorded repository and branch or worktree. Check
+dependencies, gates, and ownership, [claim](SKILL.md#claim), and continue from
+the nearest unfinished step.
+
+`bd prime --no-memories` reloads Beads workflow context after a context reset.
+AWP's rules govern authorization, sync, and memory.

@@ -9,10 +9,16 @@ The agent sets up the workspace and replaces the starter file with your project 
 
 For an existing workspace, select a new pinned AWP revision or local checkout and ask your agent to [update the workspace in place](protocol/update.md).
 
-Workspace agents hand clearly specified steps to native subagents on cheaper models by default, to save the orchestrating model's tokens. Other coding CLIs and providers are opt-in; see the workspace's [delegation rules](templates/workspace/docs/agents/delegation.md). A separate issue can also be handed to a detached worker that reports only in the issue; a launcher that supervises such runs is optional and lives outside AWP.
+The workspace's root `AGENTS.md` holds the rules that always apply: how to
+make decisions and where project knowledge lives. Procedures are skills that an
+agent reads only when their trigger applies:
 
-[Beads](https://github.com/steveyegge/beads) owns project tasks and handoffs.
-Follow the [setup and migration guide](templates/workspace/docs/agents/beads-setup.md)
-to activate it. Ask the [Project Manager](templates/workspace/skills/project-manager/SKILL.md)
-to capture an idea, plan work, change priorities, start selected work, or report
-project status.
+| Skill | Purpose |
+| --- | --- |
+| [beads-tasks](templates/workspace/skills/beads-tasks/SKILL.md) | Track work in [Beads](https://github.com/gastownhall/beads) |
+| [project-manager](templates/workspace/skills/project-manager/SKILL.md) | Capture ideas, plan work, change priorities, start selected work, report status |
+| [delegate-step](templates/workspace/skills/delegate-step/SKILL.md) | Hand settled steps to native subagents on cheaper models, by default |
+| [external-executors](templates/workspace/skills/external-executors/SKILL.md) | Opt in to other coding CLIs, providers, or the top model tier |
+| [detached-dispatch](templates/workspace/skills/detached-dispatch/SKILL.md) | Run an issue in the background; it reports only in the issue |
+
+A launcher that supervises detached runs is optional and lives outside AWP.

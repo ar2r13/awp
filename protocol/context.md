@@ -29,7 +29,8 @@ report the gap and request only the material needed for the current task.
    if the existing documentation map already provides the needed routing.
 
 For a large collection, use bounded independent source-review tasks only when
-supported and useful; follow the [delegation rules](../templates/workspace/docs/agents/delegation.md).
+supported and useful; follow the
+[delegate-step skill](../templates/workspace/skills/delegate-step/SKILL.md).
 
 An optional `index.md` in a context collection can be as small as:
 
