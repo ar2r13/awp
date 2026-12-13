@@ -39,6 +39,13 @@ Check dependencies, open gates, and the current assignee first. Look at active
 issues that touch the same files; a claim reserves one issue, not files, so
 coordinate with the other owner before editing overlapping files.
 
+If a launcher explicitly holds and renews the claim for you, verify that
+`BEADS_ACTOR` matches the assignee. Stop on mismatch. Use that session ID for
+writes and skip the claim and heartbeat. Record missing session details
+without duplicating the launcher's record.
+
+Otherwise claim before editing:
+
 ```sh
 bd update ID --claim --actor SESSION
 ```
@@ -50,7 +57,8 @@ session. If the claim fails, reread the issue and coordinate with its owner.
 Add a claim comment that starts with your session details: session ID, tool,
 model ID as the runtime reports it, and reasoning effort or mode. Write
 `unknown` for anything the runtime does not report; write a model alias as an
-alias. Tell the user the ID, then begin.
+alias. Update the record when settings change. Tell the user the ID, then
+begin authorized, unblocked work in the same session.
 
 Renew the lease with `bd heartbeat ID --actor SESSION` whenever you add a
 progress comment and before a long-running command. Beads enforces the lease
@@ -74,7 +82,8 @@ contents.
 
 ## Finish
 
-After verifying the acceptance criteria:
+If independent review is required, [hand off](handoff.md) before closure.
+After verifying the acceptance criteria and completing any required review:
 
 ```sh
 bd close ID --reason "Outcome and checks"

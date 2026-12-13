@@ -9,7 +9,10 @@ bd unclaim ID --if-assignee SESSION --actor SESSION
 ```
 
 A nonzero exit means the claim moved or the issue is closed: reread the issue.
-Give the next session the ID.
+Give the next session the ID. Record the last usable commit and where to
+find uncommitted work. For a cross-machine handoff, identify the pushed
+commit the next session can access. Never assume local edits are available
+on another machine.
 
 ## After an unexpected stop
 

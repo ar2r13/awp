@@ -13,8 +13,9 @@ outcome from Beads.
 
 Use it only when the user asks in the current prompt, or when
 `.local/agents/delegation.md` records it as the workspace default for separate
-issues. Never start one on your own initiative. Steps whose result this
-conversation needs go through [delegate-step](../delegate-step/SKILL.md).
+issues. Never start one on your own initiative. Keep work this conversation
+needs in the current session or use [delegate-step](../delegate-step/SKILL.md)
+when useful.
 
 - Started with `AWP_ROLE=worker`: follow [worker.md](worker.md).
 - Started with `AWP_ROLE=reviewer`: follow [reviewer.md](reviewer.md).
@@ -28,58 +29,30 @@ The issue carries, in English:
 - the project documentation language and the user's `Reply language`;
 - acceptance criteria the worker can check itself, with a command or
   observation for each where one exists; `bd lint ID` must pass;
-- a `module:NAME` label for each module it changes. Two issues with the same
-  module label do not run at the same time; an issue that reshapes a module
-  blocks the others in it with `bd dep add`;
-- its kind and tier, below;
-- for costly mistakes, the `needs-review` label and `review_executor` metadata.
+- the edit scope and dependencies needed to avoid conflicting work;
+- for work needing independent review, the `needs-review` label and checks
+  expected from the reviewer.
 
 Do not paste files or research into the issue; the worker has the same code
 and documents.
-
-## Kind and tier
-
-Kind, one label; none means implementation from a settled description:
-
-- `research`: finding and weighing information, with a written answer.
-- `design`: interface design, layouts, and mockups.
-- `open-ended`: the approach itself has to be found. Needs `top`; record why.
-
-Tier, on the scale in [delegate-step](../delegate-step/SKILL.md#the-tier):
-`work` is the default; `fast` when the issue already settles what to change,
-where, and how to check it; `top` for `open-ended` work or when the user asks.
-Record a tier other than `work` in `dispatch_tier` metadata. Never raise
-reasoning effort above what the user's saved profiles set.
-
-Which provider and model fill each tier is the user's choice: read it from
-`.local/agents/delegation.md`, then `~/.awp/executors.md`; with nothing saved,
-choose by [external-executors](../external-executors/SKILL.md).
 
 ## Review
 
 Add `needs-review` only where a mistake is costly or the criteria cannot be
 checked mechanically: module boundaries, public interfaces, data migrations,
-security-sensitive code. Set `review_executor` metadata to the executor and
-model that should review, at or above the worker's tier and preferably from
-another provider. Routine work closes on the worker's own checks.
+security-sensitive code. Choose a qualified independent reviewer within the
+authorized scope. Routine work closes on the worker's own checks.
 
 ## Start the run
 
-If `.local/agents/delegation.md` records a launcher, run its command and add
-its queue label (`dispatch` unless it says otherwise). Set the kind and tier
-and leave `dispatch_executor` unset so the launcher picks; set it only when the
-user names an executor. The launcher claims the issue for the run, renews the
-lease, and reports failures in the issue.
+Prefer an independent native session in the intended workspace. Give it the
+issue ID, role, and scope. Keep explicitly authorized direct CLI routes
+available under [external-executors](../external-executors/SKILL.md). For a
+detached CLI, use a process that outlives this session and log under `.local/`.
+Start the prompt with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` instead of the
+delegate marker, then give the issue ID and workspace path.
 
-Without a launcher, start the permitted CLI yourself as a process that outlives
-this session, with output going to a log under `.local/` and not back to you.
-Its prompt starts with `AWP_ROLE=worker`, the issue ID, and the workspace path.
-
-An issue waiting under the `review` label is started the same way with
-`AWP_ROLE=reviewer`, on the executor named in `review_executor`. Without a
-launcher, nothing starts it automatically; the Project Manager status report
-lists it for the user.
-
-If the right executor for a kind cannot run detached, for example because it
-needs a tool only an interactive session has, do that work in an interactive
-session instead.
+Use a launcher's own skill only when the user or workspace selects that
+integration. It grants no additional permissions. Check workspace, tool,
+and Beads access for the selected route. Confirm the start before reporting
+it. If no route works, leave a handoff on the issue and report the blocker.

@@ -51,8 +51,8 @@ work: do not reset, stash, or discard changes you did not make.
 - Recording decisions and updating owning documents stay in the session that
   talks to the user; do not hand them to a subagent.
 
-Run the relevant available checks and report what was checked and what remains
-untested.
+Verify the requested scenario through the affected path. Report checks, gaps,
+and temporary workarounds.
 
 ## Language
 
@@ -72,13 +72,12 @@ Read a skill when its trigger applies, not before.
 | --- | --- |
 | [beads-tasks](skills/beads-tasks/SKILL.md) | Starting, resuming, updating, or handing off project work |
 | [project-manager](skills/project-manager/SKILL.md) | The user brings ideas or bugs, or asks to plan, reprioritize, start selected work, or report status |
-| [delegate-step](skills/delegate-step/SKILL.md) | A step could be handed to a subagent with a brief of a few lines |
+| [delegate-step](skills/delegate-step/SKILL.md) | A bounded step would benefit from a native subagent |
 | [external-executors](skills/external-executors/SKILL.md) | The user asks for another coding CLI, another provider, or the top model tier, or to set up delegation |
 | [detached-dispatch](skills/detached-dispatch/SKILL.md) | The user asks to run an issue in the background, or the prompt starts with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` |
 
-Delegate by default: a step that a short brief can settle goes to a subagent
-through `delegate-step`. If the tool has no subagents, or Beads is unavailable,
-work directly and say so.
+Work directly by default. For a separate handoff, give the next session the
+issue ID and scope.
 
 A prompt that starts with `AWP_ROLE=delegate` is a delegated session: follow its
 handoff, launch no other coding CLI, and use subagents only if the handoff

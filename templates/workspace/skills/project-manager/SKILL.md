@@ -19,9 +19,8 @@ Search for related and active issues before making changes. For each request:
 - **Addition.** Update the matching issue or append evidence or clarification.
   If it is active, coordinate scope or acceptance changes with its owner.
 - **Research item.** Record the question, constraints, and evidence or decision
-  expected. Use a task with the `research`
-  [kind label](../detached-dispatch/SKILL.md#kind-and-tier) unless the workspace
-  already has a convention. File separate implementation work if the outcome warrants it.
+  expected. Use a task with the `research` label unless the workspace already
+  has a convention. File separate implementation work if the outcome warrants it.
 - **Priority change.** Resolve the intended ID and use `bd update ID --priority P`.
   Check the effects on related work and surface conflicts with active work.
 
@@ -34,19 +33,19 @@ IDs and a short summary of what changed.
 ## Start selected work
 
 An explicit research request authorizes research within its scope. To work an
-issue in this session, claim it by the Beads rules; steps go to subagents
-through [delegate-step](../delegate-step/SKILL.md). To run issues in the
-background, use [detached-dispatch](../detached-dispatch/SKILL.md).
+issue in this session, claim it by the Beads rules and work directly by
+default. For a useful native subtask, follow [delegate-step](../delegate-step/SKILL.md).
+For an authorized coding CLI, follow [external-executors](../external-executors/SKILL.md).
+For separate background work, follow [detached-dispatch](../detached-dispatch/SKILL.md).
 
 ## Status
 
 On request, query Beads for current work, upcoming priorities, and ready work.
 Check dependency blockers (`bd blocked`), open questions (`bd gate list`, with
-the issue each one blocks), and issues a launcher stopped after repeated
-failures (`bd list --status blocked`, last comment). Report issues waiting
-under the `review` label. Use `bd stats` if counts are useful. Keep lists
-bounded, deduplicate by ID, include owners where useful, and open individual
-issues only to explain a blocker or next action. When the user answers a
-question, record the answer and resolve the gate by the
+the issue each one blocks), and explicit blockers (`bd list --status blocked`).
+Report pending reviews and recorded reasons for failures. Use `bd stats` if
+counts are useful. Keep lists bounded, deduplicate by ID, include owners
+where useful, and open individual issues only to explain a blocker or next action.
+When the user answers a question, record the answer and resolve the gate by the
 [gate rules](../beads-tasks/gates.md). Indicate when results are partial or
 sync is unverified. Keep the overview in the reply.

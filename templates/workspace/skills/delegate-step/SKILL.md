@@ -1,31 +1,19 @@
 ---
 name: delegate-step
-description: Hand one step of the current task to a native subagent on a cheaper model, then verify what comes back. Use before spawning a subagent, or when a step could be settled by a brief of a few lines.
+description: Delegate a bounded step to a native subagent when useful and verify the result. Read before spawning a subagent.
 ---
 
 # Delegate a step
 
-The session that talks to the user is the orchestrator. It saves its own
-tokens by handing settled steps to native subagents of its own tool. The user
-does not have to ask for this.
-
-If the tool has no subagents, skip this skill and do the work directly.
+The session that talks to the user is the orchestrator. Work directly unless
+delegation offers a concrete benefit and the tool supports it.
 
 ## The test
 
-Delegate a step when a brief of a few lines would produce the result: the spec
-exists or fits in a few lines, the files and the check can be named, and the
-step does not need this conversation's context. Steps that follow one another
-qualify as much as parallel ones; each brief carries what the previous step
-returned. Run several subagents at once only for independent pieces; pieces
-that touch the same file go to one subagent.
-
-**Goes out:** implementation from a settled design, mechanical edits, counts,
-scripts, searches, and reading a long source to answer a stated question.
-
-**Stays here:** decisions and design, risky parts, anything that needs what was
-said in this conversation, questions to the user, short fixes, whatever a few
-tool calls settle, recording decisions, and updating owning documents.
+Use a native subagent for independent work or a separate perspective. Keep
+tightly coupled steps, decisions, questions to the user, and updates to owning
+documents in the primary session. Run steps in parallel only with independent
+scopes. Sequence overlapping edits.
 
 ## The tier
 
