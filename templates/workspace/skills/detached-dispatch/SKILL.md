@@ -43,12 +43,39 @@ checked mechanically: module boundaries, public interfaces, data migrations,
 security-sensitive code. Choose a qualified independent reviewer within the
 authorized scope. Routine work closes on the worker's own checks.
 
+## Route through BeadRun
+
+When the user or workspace selects BeadRun for this run, use its skill to
+start the issue. Let its router choose the executor, provider, model,
+reasoning, and billing mode within the configured permissions. Pass an
+override only when the user explicitly requests it. Leave
+`dispatch_executor` and `review_executor` unset for automatic routing.
+
+Record `complexity` and `risk` as `low`, `medium`, or `high` in Beads
+metadata. Set `dispatch_tier` to `fast` for simple low-risk work, `work` for
+ordinary work, or `top` for architecture or complex work. Money, security,
+and irreversible changes have `risk=high` and require at least `work` for
+implementation and independent `top` review. Set `independent_review` to a
+boolean. When it is `true`, add the `needs-review` label and set `review_tier`
+to `fast`, `work`, or `top` at or above the worker's tier.
+
+For an authorized launch, use `beadrun_start_task` with the connected
+project's absolute path and issue ID. Store the routing fields on the issue
+or pass them to the tool. Omit `executor`, `provider`, `model`, and
+`reasoning` for automatic selection. Check for old executor overrides on
+existing issues. Preserve explicit owner choices and resolve unexpected
+pins before launch. Do not start a second run if the first response is lost.
+
+Keep `xhigh` out of automatic routing. If no eligible profile is available
+at the required tier, keep that tier and report the blocker.
+
 ## Start the run
 
-Prefer an independent native session in the intended workspace. Give it the
-issue ID, role, and scope. Keep explicitly authorized direct CLI routes
-available under [external-executors](../external-executors/SKILL.md). For a
-detached CLI, use a process that outlives this session and log under `.local/`.
+Without a selected launcher, prefer an independent native session in the
+intended workspace. Give it the issue ID, role, and scope. Keep explicitly
+authorized direct CLI routes available under
+[external-executors](../external-executors/SKILL.md). For a detached CLI,
+use a process that outlives this session and log under `.local/`.
 Start the prompt with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` instead of the
 delegate marker, then give the issue ID and workspace path.
 

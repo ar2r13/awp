@@ -15,7 +15,8 @@ for your reply. Write in English.
    alone.
 6. When every acceptance criterion is verified, record the checks and results.
    Without `needs-review`, close the issue. With it, record readiness for
-   review in a comment and release the claim as a
+   review in a comment. For BeadRun, add `review` and remove `dispatch`
+   before releasing the claim. Release the claim as a
    [planned handoff](../beads-tasks/handoff.md).
 
 Write no report beyond the issue.

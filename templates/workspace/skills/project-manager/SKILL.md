@@ -30,6 +30,11 @@ verify their order and review any cycle warning. Keep proposed and unconfirmed
 work visible and state what is needed to make it executable. Return the affected
 IDs and a short summary of what changed.
 
+When BeadRun is selected, include the
+[routing requirements](../detached-dispatch/SKILL.md#route-through-beadrun)
+at intake and check them again before launch. Classification alone never
+authorizes dispatch. Do not add a queue label to a planning-only issue.
+
 ## Start selected work
 
 An explicit research request authorizes research within its scope. To work an
