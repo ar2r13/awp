@@ -16,7 +16,7 @@ agent reads only when their trigger applies:
 | Skill | Purpose |
 | --- | --- |
 | [beads-tasks](templates/workspace/skills/beads-tasks/SKILL.md) | Track work in [Beads](https://github.com/gastownhall/beads) |
-| [project-manager](templates/workspace/skills/project-manager/SKILL.md) | Capture ideas, plan work, change priorities, start selected work, report status |
+| [project-manager](templates/workspace/skills/project-manager/SKILL.md) | Capture ideas, plan work, change priorities, start selected work, report status, rotate autonomous PM sessions |
 | [delegate-step](templates/workspace/skills/delegate-step/SKILL.md) | Delegate a bounded step when useful and verify the result |
 | [external-executors](templates/workspace/skills/external-executors/SKILL.md) | Opt in to other coding CLIs, providers, or the top model tier |
 | [detached-dispatch](templates/workspace/skills/detached-dispatch/SKILL.md) | Run an issue in the background; it reports only in the issue |
