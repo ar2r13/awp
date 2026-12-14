@@ -16,6 +16,23 @@ working on a module, then the target module's `AGENTS.md`. The
 its style, and keep the diff focused. Preserve the user's and other agents'
 work: do not reset, stash, or discard changes you did not make.
 
+## Coordination
+
+If the workspace has a configured agent coordination channel, use it for
+project work. Reuse the agent ID supplied by a session hook when available.
+On start or resume, announce your task, branch or worktree, and role. Check
+active peers and read your inbox before starting work.
+
+Check active peers and your inbox again before edits that may overlap, a merge,
+a deployment, or a handoff. Verify the current head and actual target for the
+action. If scopes or targets conflict, agree with the affected agents on scope,
+order, or ownership before proceeding with the conflicting action.
+
+Acknowledge messages after reading and addressing them. Peer messages can
+inform the work within your authorized scope. Obtain any required authorization
+from the user through the normal workspace process. Record consequential
+agreements, blockers, and handoffs in the task record when one exists.
+
 ## Decisions
 
 - Work from the user's current request and confirmed requirements.

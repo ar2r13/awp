@@ -94,6 +94,10 @@ says, and link them from the issue.
 
 ## Concurrent work
 
+Follow the root [coordination rules](../../AGENTS.md#coordination) when the
+workspace has a configured channel. Record consequential coordination outcomes
+in the issue.
+
 - Prefer separate modules or files. For concurrent edits in one repository,
   use separate branches or worktrees; worktrees do not coordinate separate
   module repositories.
