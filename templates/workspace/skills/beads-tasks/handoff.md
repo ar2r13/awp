@@ -14,6 +14,19 @@ find uncommitted work. For a cross-machine handoff, identify the pushed
 commit the next session can access. Never assume local edits are available
 on another machine.
 
+## Independent review
+
+Leave one compact readiness comment before releasing the claim. Include:
+
+- Repository, branch or worktree, and commit or diff reference. Point to any
+  uncommitted work.
+- Changed scope and decisions that affect review, with links to their sources.
+- Acceptance criteria checked, commands or observations and their results,
+  and any gaps or risks that need the reviewer's attention.
+
+The reviewer uses the issue criteria and current code and checks the result
+independently. Keep the comment to pointers and evidence that affect review.
+
 ## After an unexpected stop
 
 Run `bd reclaim --id ID` on the store that granted the lease. Beads enforces
@@ -23,10 +36,10 @@ owner or store operator.
 
 ## Resume by ID
 
-Read `bd show ID` and the latest `bd comments ID`. Check the current files, Git
-status, and diff in the recorded repository and branch or worktree. Check
-dependencies, gates, and ownership, [claim](SKILL.md#claim), and continue from
-the nearest unfinished step.
+[Read the current issue record](SKILL.md#read-the-current-issue-record). Check
+the current files, Git status, and diff in the recorded repository and branch
+or worktree. Check dependencies, gates, and ownership, [claim](SKILL.md#claim),
+and continue from the nearest unfinished step.
 
 `bd prime --no-memories` reloads Beads workflow context after a context reset.
 AWP's rules govern authorization, sync, and memory.

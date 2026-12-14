@@ -10,11 +10,15 @@ Protocol source: {{EXACT_PROTOCOL_BASE}}
 
 ## Before work
 
-Read [vision](docs/vision.md) and [architecture](docs/architecture.md) before
-working on a module, then the target module's `AGENTS.md`. The
-[documentation map](docs/index.md) lists the rest. Inspect existing work, follow
-its style, and keep the diff focused. Preserve the user's and other agents'
-work: do not reset, stash, or discard changes you did not make.
+Use this root `AGENTS.md` from the session context if the tool supplied the
+complete, current file for this workspace. Read the local file if it is
+missing, partial, or potentially stale. Before working on a module, read the
+target module's `AGENTS.md`. Locate the relevant sections of [vision](docs/vision.md),
+[architecture](docs/architecture.md), and other documents through the
+[documentation map](docs/index.md) and their headings, then read those
+sections. Inspect existing work, follow its style, and keep the diff focused.
+Preserve the user's and other agents' work: do not reset, stash, or discard
+changes you did not make.
 
 ## Coordination
 

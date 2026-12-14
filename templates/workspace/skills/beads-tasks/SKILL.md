@@ -21,7 +21,9 @@ fixed, and file the issue once it works.
 
 ## Find the issue
 
-- For a known ID, start with `bd show ID`. Otherwise search:
+- For a known ID, use the [current issue record](#read-the-current-issue-record)
+  for detached work or handoffs. For a quick lookup, use `bd show ID`.
+  Otherwise search:
   `bd search "specific terms" --status open,in_progress,blocked,deferred --limit 10`.
   Open only plausible matches. Load comments and dependencies only when the
   task needs them.
@@ -32,6 +34,17 @@ fixed, and file the issue once it works.
   criteria. Leave filing and planning requests queued without claiming them.
 - Consult closed issues only for a requested ID or prior work the task needs.
   Keep closed issues closed and respect active assignments.
+
+### Read the current issue record
+
+For detached work or a handoff, read the current issue and full comment
+history once together with `bd show ID --json --include-comments` where
+supported. Compare the number of returned comments with `comment_count`
+when available. Read them for decisions, scope changes, blockers, and
+handoffs as well as progress. Use `bd comments ID` only if the comments are
+missing, stale, or truncated, including when the installed version cannot
+return full comments with the issue. Refresh the relevant state when it may
+have changed or a claim check requires it.
 
 ## Claim
 
