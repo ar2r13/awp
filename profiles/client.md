@@ -3,12 +3,19 @@
 Create a client module only when the product needs one. Preserve existing code,
 frontend standards, and design systems.
 
+For any browser client, copy [Web platform](client/web-platform.md) to
+`docs/modules/<module>/web-platform.md` unless it conflicts with project standards.
+In the module's `AGENTS.md`, link that local copy and require a native feature
+check before adding a frontend dependency, custom browser behavior, or a polyfill.
+Record known browser targets there. For new apps without targets, record
+Baseline Newly available as the AWP default.
+
 For a new browser app, default to TypeScript, Lit custom elements, and esbuild
 with ESM output. Skip this fallback if existing conventions, supplied frontend
 standards, or explicit stack choices conflict, or if the user defers selection.
 Do not apply it to native clients or migrate existing code to it.
 
-When selected, copy these references to workspace `docs/modules/<module>/` and
+When this stack is selected, copy these references to `docs/modules/<module>/` and
 link them from the module's instructions with their read conditions:
 
 - [Architecture](client/architecture.md): boot, build, routing, state, or browser support.

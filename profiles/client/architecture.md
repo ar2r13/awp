@@ -12,13 +12,16 @@ are defaults for a new browser app. Existing code and project requirements win.
 | Domain and IO | `src/controllers/` for state, transport, and persistence; `src/lib/` for small generic helpers |
 | Build and compatibility | `scripts/` for esbuild; `src/polyfills/index.ts` for required shims |
 
-- Use Lit as the rendering layer. Prefer browser APIs before adding dependencies;
-  avoid adding a second UI framework, router, or global store to this stack.
+- Use Lit as the rendering layer. Do not introduce React, Vue, Next.js, Tailwind,
+  CSS-in-JS, framework routers, state libraries, or similar layers unless explicitly
+  requested. Do not build a custom framework around browser APIs.
 - For an SPA, use one route table with Navigation API and `URLPattern`. Load
-  `@virtualstate/navigation/polyfill` and `urlpattern-polyfill` on demand when
-  their APIs are missing, before starting the router. Intercept eligible same-origin
-  navigations, handle the initial URL, and keep real links usable. Lazy-load pages and await only their
-  needed domain data. Keep guards in routing; the API enforces authorization.
+  only the polyfills required by target browsers, such as
+  `@virtualstate/navigation/polyfill` or `urlpattern-polyfill`, on demand when
+  the corresponding API is missing, before starting the router. Intercept eligible
+  same-origin navigations, handle the initial URL, and keep real links usable.
+  Lazy-load pages and await only their needed domain data. Keep guards in routing;
+  the API enforces authorization.
 - Share domain state through exported controller instances. Use
   `@lit-labs/signals` for shared reactive state and `SignalWatcher` for components
   that read it. Use the package's `signal()` or the existing `Signal.State` pattern;

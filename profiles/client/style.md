@@ -34,6 +34,8 @@ the project's design system. Apply these defaults where no local convention exis
   for multi-word values, small expressions and bindings close to their element.
   Compute multi-step values outside the template. Use Lit bindings for dynamic
   content rather than inserting raw HTML.
-- Prefer native controls. Preserve accessible names, keyboard and focus behavior,
+- Prefer native controls. For custom form controls, use `ElementInternals` where
+  supported to participate in form submission and validation.
+  Preserve accessible names, keyboard and focus behavior,
   contrast, zoom, and non-color status cues. Respect reduced motion. Check the
   changed interaction instead of running a general UI checklist on every edit.
