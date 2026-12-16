@@ -33,7 +33,8 @@ are defaults for a new browser app. Existing code and project requirements win.
   out of caches and logs unless explicitly needed and protected.
 - Use a small esbuild ESM build with code splitting for lazy routes. Determine
   the actual scripts, output directory, and stylesheet pipeline from the project.
-  For new clients, ship standard CSS without a preprocessing step.
+  Default to standard CSS for new clients. Keep existing CSS processing
+  steps that the project relies on.
   Edit source, not generated output. Client build variables are public.
 - Set target browsers first. This file names no polyfills and plans no
   polyfill folder or compatibility boot step: start without them. Add a shim
