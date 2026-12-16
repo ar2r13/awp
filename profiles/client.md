@@ -8,7 +8,9 @@ For any browser client, copy [Web platform](client/web-platform.md) to
 In the module's `AGENTS.md`, link that local copy and require a native feature
 check before adding a frontend dependency, custom browser behavior, or a polyfill.
 Record known browser targets there. For new apps without targets, record
-Baseline Newly available as the AWP default.
+Baseline Newly available as the AWP default. If the Modern Web Guidance skill is
+not installed, tell the owner once that it exists; installing it is their
+decision.
 
 For a new browser app, default to TypeScript, Lit custom elements, and esbuild
 with ESM output. Skip this fallback if existing conventions, supplied frontend

@@ -16,9 +16,8 @@ the project's design system. Apply these defaults where no local convention exis
   browsers or the build handle it; esbuild's ordinary CSS loader is different.
 - Prefer low-specificity scoped selectors and composable kebab-case traits,
   such as `button solid`; avoid new BEM namespaces. Use `@scope` where supported
-  or scope under the owned element. Use `@custom-selector` for named, reusable
-  selector groups and `:is()` or `:where()` for one-off groups. The default build
-  compiles custom selectors to standard CSS.
+  or scope under the owned element. Group selectors with `:is()` or `:where()`.
+  Do not use `@custom-selector` or other syntax that needs a CSS preprocessor.
 - Default layer order: `reset, element, component.base, component.modifier,
   layout, modifier`. Put primitives in `component.base`, not bare `component`:
   direct rules in a layer outrank its sublayers for normal declarations.
