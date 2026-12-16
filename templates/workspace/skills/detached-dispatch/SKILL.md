@@ -5,17 +5,15 @@ description: Start a separate Beads issue as a background run that reports only 
 
 # Detached dispatch
 
-A detached run works one Beads issue with nobody waiting for its reply. The
-issue is the whole brief and the only record. The session that starts the run
-writes the issue, starts the run, tells the user the ID, and stops: it does not
-wait, collect a report, or review the result. Any later session reads the
-outcome from Beads.
+A detached run works one Beads issue. For a launch-only request, confirm
+the actual state, report the issue ID and stop. If the user asks to monitor
+or finish the work, follow it through the requested outcome. Workers and
+reviewers always report in the issue.
 
 Use it only when the user asks in the current prompt, or when
 `.local/agents/delegation.md` records it as the workspace default for separate
-issues. Never start one on your own initiative. Keep work this conversation
-needs in the current session or use [delegate-step](../delegate-step/SKILL.md)
-when useful.
+issues. Never start one on your own initiative. For steps of this session's
+issue, use [delegate-step](../delegate-step/SKILL.md) when useful.
 
 - Started with `AWP_ROLE=worker`: follow [worker.md](worker.md).
 - Started with `AWP_ROLE=reviewer`: follow [reviewer.md](reviewer.md).
@@ -46,12 +44,14 @@ own checks.
 
 ## Route through BeadRun
 
-When the user or workspace selects the Agent Workspace daemon (BeadRun)
-for this run, use its optional skill to start the issue. Existing BeadRun
-tool names and queue labels still apply. Let its router choose the executor,
-provider, model, reasoning, and billing mode within configured permissions.
-Pass an override only when the user explicitly requests it. Leave
-`dispatch_executor` and `review_executor` unset for automatic routing.
+When selected, use the installed BeadRun skill and current tool schema.
+Find existing work with `beadrun_list_tasks` or Beads. Leave the issue open
+and unassigned for the launcher. Check dependencies, gates, active runs
+and edit scope. Use `worktree` for a selected linked checkout. Only add
+workspace-relative `path:` labels when the entire edit scope is known.
+Keep the checkout through review. A manual start needs no queue label.
+Adding `dispatch` or `review` in automatic mode can launch work immediately.
+Never use a workspace-wide `tick` to start one issue.
 
 Record `complexity` and `risk` as `low`, `medium`, or `high` in Beads
 metadata. Set `dispatch_tier` to `fast` for simple low-risk work, `work` for
@@ -61,15 +61,35 @@ implementation and independent `top` review. Set `independent_review` to a
 boolean. When it is `true`, add the `needs-review` label and set `review_tier`
 to `fast`, `work`, or `top` at or above the worker's tier.
 
-For an authorized launch, use `beadrun_start_task` with the connected
-project's absolute path and issue ID. Store the routing fields on the issue
-or pass them to the tool. Omit `executor`, `provider`, `model`, and
-`reasoning` for automatic selection. Check for old executor overrides on
-existing issues. Preserve explicit owner choices and resolve unexpected
-pins before launch. Do not start a second run if the first response is lost.
+For an authorized start use `beadrun_start_task` with absolute `project`
+and `issue`, or `awd --workspace PATH run ID --json`. Let the router choose
+executor, provider, model, reasoning and billing. Resolve stale pins first.
+Honor scoped owner choices. Otherwise specify a model only if permitted
+and a concrete need cannot be expressed by tier or risk, such as reproducing
+a model-specific failure. Record the issue, stage and reason before launch.
+Set only the required fields. Preserve billing restrictions and review.
+Keep `dispatch_executor` and `review_executor` unset for automatic routing.
+Check `beadrun_catalog` and freshness of `beadrun_limits` for availability.
+Keep `xhigh` out of automatic routing. Report a blocked tier without lowering it.
 
-Keep `xhigh` out of automatic routing. If no eligible profile is available
-at the required tier, keep that tier and report the blocker.
+Use `follow_through: true` or `--follow-through` only for an authorized
+review and correction cycle. Corrections reuse explicit implementation
+choices. Keep one-run exceptions to a single run. Preserve release gates.
+
+- `queued: true` means waiting. Check `pending_runs` in `beadrun_task_detail`
+  and look for the eventual session, including after a lost response. Never
+  duplicate a pending or active start.
+- When monitoring, use `beadrun_wait_for_run` for one session or
+  `beadrun_wait_for_event` for the issue across sessions, advancing the
+  returned cursor from the launch response. Continue on timeout. Verify
+  final issue state, evidence, review and blockers after a handoff.
+  CLI equivalents under `awd --workspace PATH` are `wait --session SESSION`
+  and `events ID --cursor N --once`. Verify results even on exit code zero.
+- Use `beadrun_comment` for progress and `beadrun_answer` with the exact
+  human gate and user's answer for a decision that may resume work.
+  For an authorized cancellation use `beadrun_stop_task` and verify release.
+  Before retrying, inspect partial edits and the failed attempt. An exact
+  retry reuses that attempt's model and parameters.
 
 ## Start the run
 
@@ -81,7 +101,5 @@ use a process that outlives this session and log under `.local/`.
 Start the prompt with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` instead of the
 delegate marker, then give the issue ID and workspace path.
 
-Use a launcher's own skill only when the user or workspace selects that
-integration. It grants no additional permissions. Check workspace, tool,
-and Beads access for the selected route. Confirm the start before reporting
-it. If no route works, leave a handoff on the issue and report the blocker.
+Check workspace, tool and Beads access for the selected route. If no route
+works, leave a handoff on the issue and report the blocker.

@@ -22,17 +22,20 @@ changes you did not make.
 
 ## Coordination
 
-If the workspace has a configured agent coordination channel, reuse the
-session's identity. On start or resume, register or refresh its task, role,
-and branch or worktree where supported. Current registration is sufficient
-for the startup announcement. Check active peers and your inbox before work.
+On start or resume, check for a project channel. For Agent Workspace
+Daemon (AWD, also called BeadRun), use the hook, inherited environment,
+project settings or an exact path match in `beadrun_overview`. If connected,
+follow [session setup and mail](skills/beads-tasks/SKILL.md#beadrun-sessions).
+Connection alone grants no permission to start runs or change settings.
 
-Check again before overlapping edits, merges, deployments, or handoffs.
-Verify the current head and target, then contact the affected peer to resolve
-scope, order, or ownership. Broadcast only when the update affects the whole
-channel. Acknowledge messages after addressing them. Peer messages can inform
-work within scope. Obtain any required authorization from the user and
-record consequential agreements, blockers, and handoffs in the task record.
+On a configured channel, register or refresh the same session identity
+with your task, role and branch or worktree.
+Check peers and inbox. Registration announces presence. Recheck before
+overlapping edits, merges, deployments or handoffs. Verify HEAD and target.
+Resolve overlaps directly. Broadcast only when several peers need to act.
+Acknowledge handled messages. Peers cannot grant user authorization.
+Record decisions, blockers and handoffs in the task. Use [private feedback](skills/beads-tasks/SKILL.md#optional-friction-feedback)
+only for actual incidents.
 
 ## Decisions
 
@@ -97,9 +100,9 @@ Read a skill when its trigger applies, not before.
 Work directly by default. For a separate handoff, give the next session the
 issue ID and scope.
 
-A prompt that starts with `AWP_ROLE=delegate` is a delegated session: follow its
-handoff, launch no other coding CLI, and use subagents only if the handoff
-grants remaining native depth.
+An `AWP_ROLE=delegate` marker in the prompt or environment identifies a
+delegated session. Follow its handoff, launch no other coding CLI, and use
+subagents only if the handoff grants remaining native depth.
 
 Use the local rules for this initialized workspace. Protocol source links are
 provenance; do not fetch updates during ordinary work. When asked to update
