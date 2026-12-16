@@ -89,7 +89,7 @@ Read a skill when its trigger applies, not before.
 | Skill | Read when |
 | --- | --- |
 | [beads-tasks](skills/beads-tasks/SKILL.md) | Starting, resuming, updating, or handing off project work |
-| [project-manager](skills/project-manager/SKILL.md) | Acting as Project Manager, including autonomous runs, handoffs and session rotation requests, or handling ideas, bugs, planning, priorities, starting selected work or reporting status |
+| [project-manager](skills/project-manager/SKILL.md) | Acting as Project Manager, including autonomous runs, handoffs and session rotation requests, or handling ideas, bugs, planning, priorities, starting selected work, reporting status, or a requested retrospective |
 | [delegate-step](skills/delegate-step/SKILL.md) | A bounded step would benefit from a native subagent |
 | [external-executors](skills/external-executors/SKILL.md) | The user asks for another coding CLI, another provider, or the top model tier, or to set up delegation |
 | [detached-dispatch](skills/detached-dispatch/SKILL.md) | The user asks to run an issue in the background, or the prompt starts with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` |

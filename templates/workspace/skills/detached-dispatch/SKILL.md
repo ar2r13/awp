@@ -48,9 +48,9 @@ own checks.
 
 When the user or workspace selects the Agent Workspace daemon (BeadRun)
 for this run, use its optional skill to start the issue. Existing BeadRun
-tool names and queue labels still apply. Let its router choose the executor, provider, model,
-reasoning, and billing mode within the configured permissions. Pass an
-override only when the user explicitly requests it. Leave
+tool names and queue labels still apply. Let its router choose the executor,
+provider, model, reasoning, and billing mode within configured permissions.
+Pass an override only when the user explicitly requests it. Leave
 `dispatch_executor` and `review_executor` unset for automatic routing.
 
 Record `complexity` and `risk` as `low`, `medium`, or `high` in Beads

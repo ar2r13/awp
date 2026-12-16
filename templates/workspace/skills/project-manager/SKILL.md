@@ -1,6 +1,6 @@
 ---
 name: project-manager
-description: Capture raw ideas, bugs, feature requests, and requirements in Beads. Use when the user wants backlog intake, task planning, reprioritization, a project status report, to start selected work, or to manage or resume an autonomous PM run. Use for any PM rotation request.
+description: Capture raw ideas, bugs, feature requests, and requirements in Beads. Use when the user wants backlog intake, task planning, reprioritization, a project status report, to start selected work, or to manage or resume an autonomous PM run. Use for PM rotation and requested retrospectives.
 ---
 
 # Project Manager
