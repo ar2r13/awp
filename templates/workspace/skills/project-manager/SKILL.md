@@ -106,6 +106,19 @@ decision. A status or planning request alone never authorizes execution.
    transfers. If creation is unavailable or unauthorized, report the blocker,
    keep the handoff ready and continue only within the existing scope.
 
+## On-demand retrospective
+
+Run a retrospective only on request, limited to the authorized projects,
+period, and read-only evidence. Use aggregate outcomes and authorized
+aggregate friction counts when available. Leave private narratives, raw
+logs, and messages out. State gaps in the evidence rather than inferring
+causes from counts alone.
+
+Return proposed cards in the reply with the observed consequence, evidence,
+and a testable improvement. A retrospective does not create or update
+issues, change rules, start runs, or authorize rollout. Obtain separate
+authorization before acting on a proposed card.
+
 ## Status
 
 On request, query Beads for current work, upcoming priorities, and ready work.

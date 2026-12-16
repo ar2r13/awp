@@ -38,15 +38,17 @@ and documents.
 
 ## Review
 
-Add `needs-review` only where a mistake is costly or the criteria cannot be
-checked mechanically: module boundaries, public interfaces, data migrations,
-security-sensitive code. Choose a qualified independent reviewer within the
-authorized scope. Routine work closes on the worker's own checks.
+Choose [self, focused, or full review](../beads-tasks/handoff.md#review-scope)
+at intake and confirm it against the actual change. Add `needs-review` for
+focused or full independent review and name the checks for a qualified
+reviewer within the authorized scope. Routine work closes on the worker's
+own checks.
 
 ## Route through BeadRun
 
-When the user or workspace selects BeadRun for this run, use its skill to
-start the issue. Let its router choose the executor, provider, model,
+When the user or workspace selects the Agent Workspace daemon (BeadRun)
+for this run, use its optional skill to start the issue. Existing BeadRun
+tool names and queue labels still apply. Let its router choose the executor, provider, model,
 reasoning, and billing mode within the configured permissions. Pass an
 override only when the user explicitly requests it. Leave
 `dispatch_executor` and `review_executor` unset for automatic routing.

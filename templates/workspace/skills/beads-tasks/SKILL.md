@@ -37,14 +37,13 @@ fixed, and file the issue once it works.
 
 ### Read the current issue record
 
-For detached work or a handoff, read the current issue and full comment
-history once together with `bd show ID --json --include-comments` where
-supported. Compare the number of returned comments with `comment_count`
-when available. Read them for decisions, scope changes, blockers, and
-handoffs as well as progress. Use `bd comments ID` only if the comments are
-missing, stale, or truncated, including when the installed version cannot
-return full comments with the issue. Refresh the relevant state when it may
-have changed or a claim check requires it.
+Reuse the current issue record and comments when supplied complete. For
+detached work, a handoff, or a review, read the issue and comments together
+with `bd show ID --json --include-comments` where supported. Check
+`comment_count` when available and retrieve missing, stale, or truncated
+comments. Look for decisions, scope changes, blockers, and handoffs. Skip
+repeat reads of unchanged material. Refresh live ownership and other state
+when it may have changed or a claim check requires it.
 
 ## Claim
 
@@ -95,7 +94,9 @@ contents.
 
 ## Finish
 
-If independent review is required, [hand off](handoff.md) before closure.
+Choose the necessary [review scope](handoff.md#review-scope) early and
+raise it if the actual change warrants it. If independent review is
+required, [hand off](handoff.md#independent-review) before closure.
 After verifying the acceptance criteria and completing any required review:
 
 ```sh
@@ -104,6 +105,15 @@ bd close ID --reason "Outcome and checks"
 
 Save durable decisions in their owning documents, as the root `AGENTS.md`
 says, and link them from the issue.
+
+## Optional friction feedback
+
+When a supervised run encounters an actual consequence such as delay,
+duplicate work, or a missed check, use the workspace's private feedback
+mechanism if one exists and the scope permits it. Record the consequence
+briefly, once per incident under the local rules. Omit secrets, raw logs,
+private messages, and transcripts. Routine work needs no feedback. The
+mechanism is optional and AWP works without it.
 
 ## Concurrent work
 

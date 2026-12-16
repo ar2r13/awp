@@ -8,7 +8,8 @@ Nobody is waiting for your reply. Write in English.
 2. Follow the workspace's before-work rules. Use the
    [review handoff](../beads-tasks/handoff.md#independent-review) to locate the
    change and evidence. Independently inspect the actual diff and verify the
-   work against the issue's acceptance criteria and expected review checks.
+   named checks for [focused review](../beads-tasks/handoff.md#review-scope)
+   or the full acceptance criteria and consequential risks for full review.
    Do not edit project files. Never launch another coding CLI or detached run.
 3. Record findings and verified checks in a comment.
 4. If the work passes, remove `needs-review` and the BeadRun `review` label

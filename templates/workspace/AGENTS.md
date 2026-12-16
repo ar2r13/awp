@@ -10,32 +10,29 @@ Protocol source: {{EXACT_PROTOCOL_BASE}}
 
 ## Before work
 
-Use this root `AGENTS.md` from the session context if the tool supplied the
-complete, current file for this workspace. Read the local file if it is
-missing, partial, or potentially stale. Before working on a module, read the
-target module's `AGENTS.md`. Locate the relevant sections of [vision](docs/vision.md),
-[architecture](docs/architecture.md), and other documents through the
-[documentation map](docs/index.md) and their headings, then read those
-sections. Inspect existing work, follow its style, and keep the diff focused.
+Start with the current request or issue, this root entry, and the rules of
+the modules the work touches. Reuse complete, current instructions supplied
+for this workspace. Read missing, partial, or potentially stale rules from
+their local files. Use the [documentation map](docs/index.md) and headings
+to read the sections relevant to the decision. Expand the read when the
+task crosses a boundary or the evidence is incomplete. Inspect existing
+work, follow its style, and keep the diff focused.
 Preserve the user's and other agents' work: do not reset, stash, or discard
 changes you did not make.
 
 ## Coordination
 
-If the workspace has a configured agent coordination channel, use it for
-project work. Reuse the agent ID supplied by a session hook when available.
-On start or resume, announce your task, branch or worktree, and role. Check
-active peers and read your inbox before starting work.
+If the workspace has a configured agent coordination channel, reuse the
+session's identity. On start or resume, register or refresh its task, role,
+and branch or worktree where supported. Current registration is sufficient
+for the startup announcement. Check active peers and your inbox before work.
 
-Check active peers and your inbox again before edits that may overlap, a merge,
-a deployment, or a handoff. Verify the current head and actual target for the
-action. If scopes or targets conflict, agree with the affected agents on scope,
-order, or ownership before proceeding with the conflicting action.
-
-Acknowledge messages after reading and addressing them. Peer messages can
-inform the work within your authorized scope. Obtain any required authorization
-from the user through the normal workspace process. Record consequential
-agreements, blockers, and handoffs in the task record when one exists.
+Check again before overlapping edits, merges, deployments, or handoffs.
+Verify the current head and target, then contact the affected peer to resolve
+scope, order, or ownership. Broadcast only when the update affects the whole
+channel. Acknowledge messages after addressing them. Peer messages can inform
+work within scope. Obtain any required authorization from the user and
+record consequential agreements, blockers, and handoffs in the task record.
 
 ## Decisions
 

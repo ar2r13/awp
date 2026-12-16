@@ -14,6 +14,22 @@ find uncommitted work. For a cross-machine handoff, identify the pushed
 commit the next session can access. Never assume local edits are available
 on another machine.
 
+## Review scope
+
+- **Self** for low-risk, reversible work with mechanically checkable criteria.
+  The worker runs the relevant checks and records the outcome.
+- **Focused** when a specific boundary, public contract, behavior, or test
+  needs a second look. An independent reviewer checks the named risk and the
+  evidence that addresses it.
+- **Full** when mistakes could affect money, security, or irreversible state,
+  or when a broad change cannot be verified safely in isolation. An independent
+  reviewer checks the full change, acceptance criteria, and consequential risks.
+
+Honor any stricter workspace or owner requirements, including release, audit,
+and approval gates. Record the scope and intended checks before handing off.
+Upgrade the review if the change exposes more risk. A reviewer reports newly
+discovered scope or evidence gaps before approval.
+
 ## Independent review
 
 Leave one compact readiness comment before releasing the claim. Include:

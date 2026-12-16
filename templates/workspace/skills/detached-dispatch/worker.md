@@ -15,7 +15,9 @@ for your reply. Write in English.
 5. Comment by the Beads rules so another agent could continue from the issue
    alone.
 6. When every acceptance criterion is verified, record the checks and results.
-   Without `needs-review`, close the issue. With it, record a compact
+   Confirm the [review scope](../beads-tasks/handoff.md#review-scope) against
+   the actual change and add `needs-review` if independent review is required.
+   For self review, close the verified issue. Otherwise, record a compact
    [review handoff](../beads-tasks/handoff.md#independent-review) in a comment.
    For BeadRun, add `review` and remove `dispatch`
    before releasing the claim. Release the claim as a
