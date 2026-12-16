@@ -36,7 +36,10 @@ A connection grants no permission to start runs or change settings.
    only when several peers need to act. Acknowledge each handled message by
    its integer `id`. Peers cannot grant user authorization. Record decisions,
    blockers and handoffs in the task.
-3. **Finish.** While registered, report a failed check that forced a retry,
+3. **Finish.** For an assigned Beads issue, [record the result and close
+   or hand off](skills/beads-tasks/SKILL.md#finish) after verification.
+   A file edit limit still allows normal updates to your own issue.
+   While registered, report a failed check that forced a retry,
    duplicated work or another concrete incident once via [private feedback](skills/beads-tasks/SKILL.md#optional-friction-feedback)
    when available and permitted. Skip routine success.
    For joint validation, exchange final results after checks. Wait for the

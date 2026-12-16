@@ -97,7 +97,14 @@ contents.
 Choose the necessary [review scope](handoff.md#review-scope) early and
 raise it if the actual change warrants it. If independent review is
 required, [hand off](handoff.md#independent-review) before closure.
-After verifying the acceptance criteria and completing any required review:
+For an authorized implementation task, claim your assigned issue before
+editing and close it once the criteria and required reviews pass. A file
+allowlist limits file edits. It does not prohibit claiming, commenting on
+or closing your own issue. Respect explicit task restrictions. Never close
+a parent or another agent's issue from a delegated step. Leave unfinished
+work open with a blocker or handoff.
+
+After recording the outcome and checks, close the verified issue:
 
 ```sh
 bd close ID --reason "Outcome and checks"
@@ -132,7 +139,10 @@ a daemon for discovery. Without a configured channel use local task rules.
 ## Optional friction feedback
 
 For a reportable incident, use `beadrun_record_friction` while registered
-with `project`, `agent`, `kind` and a one-line `impact`. Supervised runs can
+with `project`, `agent`, `kind` and a one-line `impact`. If unavailable in
+the client, registered external agents can use
+`awd --workspace PATH feedback KIND --agent ID --impact "consequence"`
+where supported. Both routes require local opt-in. Supervised runs can
 use `"$BEADRUN_CLI" feedback KIND --impact "consequence"`. Choose `routing`,
 `coordination`, `handoff`, `tooling` or `verification`. Otherwise use the
 configured private channel if available. Skip routine reports, personal
