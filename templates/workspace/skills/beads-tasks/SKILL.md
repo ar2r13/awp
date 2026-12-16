@@ -109,18 +109,20 @@ says, and link them from the issue.
 ## BeadRun sessions
 
 Use the BeadRun skill supplied by the workspace or MCP if available.
-Match the absolute project path from the hook or `beadrun_overview`.
-Never connect a project or start a daemon for discovery. Without a
-configured channel use local task rules.
+Follow the [startup and exit sequence](../../AGENTS.md#coordination).
+Use the connected project's absolute path. Never connect a project or start
+a daemon for discovery. Without a configured channel use local task rules.
 
 - External session: call `beadrun_register` with `project`, `name`, known
   `role`, `task`, `issue`, `branch` and the hook or saved `agent` if supplied.
   Keep the returned ID. Pass `project` and `agent` to `beadrun_agents` and
   `beadrun_inbox`. Use `beadrun_send` with `to` and `text`, or
   `beadrun_broadcast` for shared action. Use `beadrun_wait_for_message`
-  when waiting, `beadrun_ack` with the handled message ID and
-  `beadrun_leave` when ending the session. Idle clients may miss live alerts.
-  Refresh presence after inactivity. A message timeout is not a reply.
+  with `timeout` in seconds (0–45). A timeout is not a reply. Acknowledge
+  each handled message with `beadrun_ack` and its `id`. Check for new mail
+  before asking again. Idle clients may miss live alerts. Refresh presence
+  after inactivity. Call `beadrun_leave` last. On resume, register again
+  with the same ID.
 - CLI: `awd --workspace PATH mail register NAME`, then `mail agents`,
   `mail inbox`, `mail send TO TEXT`, `mail wait`, `mail ack ID` or `mail leave`
   with the same prefix and `--agent ID`. The `beadrun` alias also works.
@@ -129,8 +131,7 @@ configured channel use local task rules.
 
 ## Optional friction feedback
 
-For a real delay, duplicate effort or missed check, report the consequence
-once if permitted. Registered sessions can use `beadrun_record_friction`
+For a reportable incident, use `beadrun_record_friction` while registered
 with `project`, `agent`, `kind` and a one-line `impact`. Supervised runs can
 use `"$BEADRUN_CLI" feedback KIND --impact "consequence"`. Choose `routing`,
 `coordination`, `handoff`, `tooling` or `verification`. Otherwise use the

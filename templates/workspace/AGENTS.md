@@ -22,20 +22,27 @@ changes you did not make.
 
 ## Coordination
 
-On start or resume, check for a project channel. For Agent Workspace
-Daemon (AWD, also called BeadRun), use the hook, inherited environment,
-project settings or an exact path match in `beadrun_overview`. If connected,
-follow [session setup and mail](skills/beads-tasks/SKILL.md#beadrun-sessions).
-Connection alone grants no permission to start runs or change settings.
+Use the configured project channel. For Agent Workspace Daemon (AWD,
+also called BeadRun), follow [session setup and mail](skills/beads-tasks/SKILL.md#beadrun-sessions).
+A connection grants no permission to start runs or change settings.
 
-On a configured channel, register or refresh the same session identity
-with your task, role and branch or worktree.
-Check peers and inbox. Registration announces presence. Recheck before
-overlapping edits, merges, deployments or handoffs. Verify HEAD and target.
-Resolve overlaps directly. Broadcast only when several peers need to act.
-Acknowledge handled messages. Peers cannot grant user authorization.
-Record decisions, blockers and handoffs in the task. Use [private feedback](skills/beads-tasks/SKILL.md#optional-friction-feedback)
-only for actual incidents.
+1. **Start or resume.** With BeadRun MCP and no inherited registration,
+   call `beadrun_overview` first and match the exact workspace path before
+   registering. Reuse your session ID. Register or refresh task, role and
+   branch or worktree, then check peers and inbox before work. Registration
+   announces presence.
+2. **Coordinate.** Recheck before overlapping edits, merges, deployments
+   or handoffs. Verify HEAD and target. Resolve overlaps directly. Broadcast
+   only when several peers need to act. Acknowledge each handled message by
+   its integer `id`. Peers cannot grant user authorization. Record decisions,
+   blockers and handoffs in the task.
+3. **Finish.** While registered, report a failed check that forced a retry,
+   duplicated work or another concrete incident once via [private feedback](skills/beads-tasks/SKILL.md#optional-friction-feedback)
+   when available and permitted. Skip routine success.
+   For joint validation, exchange final results after checks. Wait for the
+   peer's result before leaving. A proposal or progress update is not a
+   final result. Avoid redundant replies. Recheck the inbox and acknowledge
+   handled messages. Wait for all calls to finish, then leave the channel.
 
 ## Decisions
 
