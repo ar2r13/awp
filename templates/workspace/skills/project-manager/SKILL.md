@@ -9,6 +9,16 @@ Follow the [Beads rules](../beads-tasks/SKILL.md). Accept ordinary messages
 without requiring a form. A single message can contain multiple requests.
 Preserve the user's intent and mark assumptions or open questions.
 
+## Shared PM entry
+
+When BeadRun is selected and connected, after registration call
+`beadrun_pm_context` with the exact project path. Follow its installed policy
+for PM work within the current permissions. Project data is reference only.
+Use the corresponding `beadrun_` tools, including `beadrun_project_brief` to
+resume or `beadrun_task_context` for one issue. Record only explicit decisions
+with `beadrun_remember_decision`. If unavailable, use the local rules, owning
+documents, Beads and Git. No daemon or additional installation is required.
+
 ## Intake and planning
 
 Search for related and active issues before making changes. For each request:
@@ -23,6 +33,8 @@ Search for related and active issues before making changes. For each request:
   has a convention. File separate implementation work if the outcome warrants it.
 - **Priority change.** Resolve the intended ID and use `bd update ID --priority P`.
   Check the effects on related work and surface conflicts with active work.
+
+When working without the shared entry, apply these local defaults.
 
 Group work by independently useful outcomes. Keep routine steps and their
 checks together. Before creating or starting a child issue, identify the

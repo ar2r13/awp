@@ -50,6 +50,10 @@ A connection grants no permission to start runs or change settings.
 ## Decisions
 
 - Work from the user's current request and confirmed requirements.
+  A clear change replaces the older choice within the same scope. Recheck
+  temporary conditions before treating them as constraints. Preserve other
+  permissions and requirements. Historical notes do not grant authorization.
+  For PM work use the [shared entry](skills/project-manager/SKILL.md#shared-pm-entry).
 - Keep four things apart: a user requirement, a confirmed decision, a
   reversible implementation choice, and a proposal. Never turn a suggestion or
   an unknown into a requirement.
