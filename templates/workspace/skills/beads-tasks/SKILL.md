@@ -136,6 +136,14 @@ a daemon for discovery. Without a configured channel use local task rules.
   Supervised sessions inherit identity and project. Use
   `"$BEADRUN_CLI" mail agents` and `"$BEADRUN_CLI" mail inbox` directly.
 
+When supported, use `beadrun_reserve_files` before overlapping edits,
+`beadrun_file_reservations` after a pause and `beadrun_release_files` on
+completion. Reserve per native writer. Honor conflicts. Without that
+capability agree directly on one writer per file. Use `beadrun_contract`
+when available or an issue comment for a versioned interface agreement.
+Recheck the version before integration and forward relevant changes to
+affected delegates. Agreement never grants user authorization.
+
 ## Optional friction feedback
 
 For a reportable incident, use `beadrun_record_friction` while registered
