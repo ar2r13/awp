@@ -107,9 +107,15 @@ Read a skill when its trigger applies, not before.
 | --- | --- |
 | [beads-tasks](skills/beads-tasks/SKILL.md) | Starting, resuming, updating, or handing off project work |
 | [project-manager](skills/project-manager/SKILL.md) | Acting as Project Manager, including autonomous runs, handoffs and session rotation requests, or handling ideas, bugs, planning, priorities, starting selected work, reporting status, or a requested retrospective |
-| [delegate-step](skills/delegate-step/SKILL.md) | A bounded step would benefit from a native subagent |
+| [delegate-step](skills/delegate-step/SKILL.md) | Before every permitted native subagent launch |
 | [external-executors](skills/external-executors/SKILL.md) | The user asks for another coding CLI, another provider, or the top model tier, or to set up delegation |
 | [detached-dispatch](skills/detached-dispatch/SKILL.md) | The user asks to run an issue in the background, or the prompt starts with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` |
+
+Minimize total cost per accepted result, including context, retries and
+verification. Reuse findings and keep required checks. Before every permitted
+native spawn, read [delegate-step](skills/delegate-step/SKILL.md) and explicitly
+select the least expensive capable model when supported. Never rely on
+implicit inheritance to choose a model.
 
 Work directly by default. For a separate handoff, give the next session the
 issue ID and scope.
