@@ -58,8 +58,10 @@ metadata. Set `dispatch_tier` to `fast` for simple low-risk work, `work` for
 ordinary and complex implementation, or `top` for exceptional architecture. Money, security,
 and irreversible changes have `risk=high` and require at least `work` for
 implementation and independent `top` review. Set `independent_review` to a
-boolean. When it is `true`, add the `needs-review` label and set `review_tier`
-to `fast`, `work`, or `top` at or above the worker's tier.
+boolean. When it is `true`, add the `needs-review` label. Choose `review_tier`
+from `fast`, `work`, or `top` by review scope and risk independently of the
+worker. Prefer one review per completed result. Preserve owner requirements
+and high-risk gates.
 
 For an authorized start use `beadrun_start_task` with absolute `project`
 and `issue`, or `awd --workspace PATH run ID --json`. Let the router choose
