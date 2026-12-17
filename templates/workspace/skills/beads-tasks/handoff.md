@@ -25,6 +25,13 @@ on another machine.
   or when a broad change cannot be verified safely in isolation. An independent
   reviewer checks the full change, acceptance criteria, and consequential risks.
 
+Assess the effect of the change. A project's domain alone does not make
+every edit high risk. Group related changes for one review of the complete
+outcome where the project permits it. Preserve all required gates. Report
+blocking defects with evidence, impact and the affected criterion. Separate
+optional improvements. Recheck fixes and affected boundaries, expanding
+when new evidence warrants it.
+
 Honor any stricter workspace or owner requirements, including release, audit,
 and approval gates. Record the scope and intended checks before handing off.
 Upgrade the review if the change exposes more risk. A reviewer reports newly

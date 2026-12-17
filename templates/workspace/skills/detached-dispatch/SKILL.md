@@ -55,7 +55,7 @@ Never use a workspace-wide `tick` to start one issue.
 
 Record `complexity` and `risk` as `low`, `medium`, or `high` in Beads
 metadata. Set `dispatch_tier` to `fast` for simple low-risk work, `work` for
-ordinary work, or `top` for architecture or complex work. Money, security,
+ordinary and complex implementation, or `top` for exceptional architecture. Money, security,
 and irreversible changes have `risk=high` and require at least `work` for
 implementation and independent `top` review. Set `independent_review` to a
 boolean. When it is `true`, add the `needs-review` label and set `review_tier`
@@ -72,9 +72,10 @@ Keep `dispatch_executor` and `review_executor` unset for automatic routing.
 Check `beadrun_catalog` and freshness of `beadrun_limits` for availability.
 Keep `xhigh` out of automatic routing. Report a blocked tier without lowering it.
 
-Use `follow_through: true` or `--follow-through` only for an authorized
-review and correction cycle. Corrections reuse explicit implementation
-choices. Keep one-run exceptions to a single run. Preserve release gates.
+Check the installed launcher's handoff behavior before enabling follow-through.
+A review request alone does not authorize automatic corrections. Use an
+explicitly permitted review policy when available. Keep one-run exceptions
+to a single run. Preserve release gates.
 
 - `queued: true` means waiting. Check `pending_runs` in `beadrun_task_detail`
   and look for the eventual session, including after a lost response. Never

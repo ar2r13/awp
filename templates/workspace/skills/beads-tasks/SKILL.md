@@ -152,9 +152,15 @@ data, secrets, logs, messages and transcripts. Keep task evidence in Beads.
 
 Follow the root [coordination rules](../../AGENTS.md#coordination).
 
-- Prefer separate modules or files. For concurrent edits in one repository,
-  use separate branches or worktrees; worktrees do not coordinate separate
-  module repositories.
+- Reuse the current checkout for sequential work, fixes and review. For
+  concurrent edits, isolate only conflicting work or a check that needs a
+  clean tree. Prefer a linked worktree to a clone. Record the owner, base
+  and integration target on the issue. Reuse compatible dependency caches.
+- The session arranging isolation owns cleanup. Verify integration into the
+  authorized target and reproducibility without temporary paths. Release
+  idle services and remove owned scratch data and clean merged worktrees.
+  Preserve active, shared, dirty or unmerged work and hand it off explicitly.
+  A task close never authorizes a merge, deployment or deletion of user data.
 - Claims work only on one shared database. Where agents use separate
   databases synced through a Dolt remote, assign nonoverlapping issues and
   files before dispatch.

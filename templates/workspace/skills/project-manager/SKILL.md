@@ -24,7 +24,15 @@ Search for related and active issues before making changes. For each request:
 - **Priority change.** Resolve the intended ID and use `bd update ID --priority P`.
   Check the effects on related work and surface conflicts with active work.
 
-For substantial work, use an epic and independently verifiable child issues.
+Group work by independently useful outcomes. Keep routine steps and their
+checks together. Before creating or starting a child issue, identify the
+approved criterion that still fails, the evidence, and the smallest step
+that would satisfy it. A parent issue or a broad goal such as production
+readiness does not authorize a new simulator, deployment rehearsal or
+test environment. Use an existing authorized target when appropriate.
+Report the concrete action, target and result. Defer optional work without
+dispatching it. Reassess a review return against the agreed criteria
+before paying for another run.
 Use dependency edges for actual prerequisites. Inspect the affected issues to
 verify their order and review any cycle warning. Keep proposed and unconfirmed
 work visible and state what is needed to make it executable. Return the affected
