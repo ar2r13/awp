@@ -21,6 +21,7 @@ skills/
   beads-tasks/            # task store rules, handoffs, gates, setup
   project-manager/
   delegate-step/
+  design-implement/
   external-executors/
   detached-dispatch/      # SKILL.md, worker.md, reviewer.md
 client/

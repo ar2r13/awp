@@ -54,6 +54,7 @@ Use these source files and destinations:
 | `templates/workspace/skills/beads-tasks/handoff.md` | `skills/beads-tasks/handoff.md` |
 | `templates/workspace/skills/beads-tasks/setup.md` | `skills/beads-tasks/setup.md` |
 | `templates/workspace/skills/delegate-step/SKILL.md` | `skills/delegate-step/SKILL.md` |
+| `templates/workspace/skills/design-implement/SKILL.md` | `skills/design-implement/SKILL.md` |
 | `templates/workspace/skills/detached-dispatch/SKILL.md` | `skills/detached-dispatch/SKILL.md` |
 | `templates/workspace/skills/detached-dispatch/reviewer.md` | `skills/detached-dispatch/reviewer.md` |
 | `templates/workspace/skills/detached-dispatch/worker.md` | `skills/detached-dispatch/worker.md` |

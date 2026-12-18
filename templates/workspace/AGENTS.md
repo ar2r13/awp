@@ -110,6 +110,7 @@ Read a skill when its trigger applies, not before.
 | [delegate-step](skills/delegate-step/SKILL.md) | Before every permitted native subagent launch |
 | [external-executors](skills/external-executors/SKILL.md) | The user asks for another coding CLI, another provider, or the top model tier, or to set up delegation |
 | [detached-dispatch](skills/detached-dispatch/SKILL.md) | The user asks to run an issue in the background, or the prompt starts with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` |
+| [design-implement](skills/design-implement/SKILL.md) | Implementing selected screens or interactions from a design reference in an existing application |
 
 Minimize total cost per accepted result, including context, retries and
 verification. Reuse findings and keep required checks. Before every permitted
