@@ -30,6 +30,13 @@ and interaction evidence. Project rules govern implementation.
    layout and Canvas motion). Surface unresolved conflicts before committing
    to a behavior. Continue independent work.
 
+For a read-only handoff without CLI access, the orchestrator can resolve the
+issue first. Include the current task, verified resolver output and complete
+selected revisions with their manifests and assets. When moving a snapshot,
+map only the workspace root to the local copy. Check pins against the task
+and preserve paths relative to each revision. Report that you used a snapshot.
+If the snapshot is incomplete, request the verified inputs before proceeding.
+
 ## Inspect before editing
 
 - **Figma**. Use screen IDs, node JSON, details and resources to trace layout,
