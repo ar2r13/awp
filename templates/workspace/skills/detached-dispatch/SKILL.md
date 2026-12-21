@@ -54,11 +54,25 @@ Adding `dispatch` or `review` in automatic mode can launch work immediately.
 Never use a workspace-wide `tick` to start one issue.
 
 Record `complexity` and `risk` as `low`, `medium`, or `high` in Beads
-metadata. Set `dispatch_tier` to `fast` for simple low-risk work, `work` for
-ordinary and complex implementation, or `top` for exceptional architecture. Money, security,
-and irreversible changes have `risk=high` and require at least `work` for
-implementation and independent `top` review. Set `independent_review` to a
-boolean. When it is `true`, add the `needs-review` label. Choose `review_tier`
+metadata. Classify the change this issue asks for, never the project
+domain, the words in the title, its size or urgency. Risk answers one
+question: if the worker gets this wrong and it is merged, what is the
+worst that realistically happens before someone notices, and does a revert
+fix it? `high` when money, access, secrets or stored data can be lost,
+exposed or misdirected, or a revert cannot undo the effect; give
+`risk_reason` as "If <defect>, then <loss or exposure>". `medium` when users
+or other modules see wrong behaviour until a revert restores everything.
+`low` when nothing outside the task breaks: a report, a test, a document,
+a visual change, a tool. When unsure choose `medium` and say what is
+unknown; the worker or reviewer raises it on evidence. Complexity is
+separate: `low` for a known pattern in one place, `medium` for local
+decisions in one module, `high` for cross-module design or unclear
+requirements. Split the sensitive core from surrounding work so only the
+core is high. If more than about a third of a batch is high, recheck it.
+Leave `dispatch_tier` unset unless the owner asked for a tier. High risk
+gets an independent `top` review. An installed dispatcher's own
+classification skill takes precedence over this summary. Set
+`independent_review` to a boolean. When it is `true`, add the `needs-review` label. Choose `review_tier`
 from `fast`, `work`, or `top` by review scope and risk independently of the
 worker. Prefer one review per completed result. Preserve owner requirements
 and high-risk gates.
