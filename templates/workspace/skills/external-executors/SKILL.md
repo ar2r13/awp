@@ -70,7 +70,8 @@ returned patch against the intended base. Use the narrowest permissions and
 sandbox available.
 
 Known entry points; check the installed version's `--help` for model, effort,
-and tool flags:
+and tool flags, and its current official documentation for behavior the help
+does not settle:
 
 - Claude Code can run `codex exec`, or use the Codex plugin for Claude Code
   with `/codex:rescue --fresh --model MODEL --effort EFFORT`.

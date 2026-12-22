@@ -52,7 +52,8 @@ Remaining native depth: 0
 Then give, in English: the task ID and step label, the goal, the sources to
 read, the allowed edit scope, the expected result, and the check. State the
 project documentation language and the user's `Reply language` if the subagent
-edits docs or writes text for the user. Share the minimum context; keep
+edits docs or writes text for the user. Pass on external facts already
+verified, with version and source. Share the minimum context; keep
 credentials and unrelated data out.
 
 Prefer a fresh subagent with a tight brief to resuming one whose context has
