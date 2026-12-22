@@ -109,8 +109,25 @@ installed version need no lookup. Module-specific checks take precedence.
 - Recording decisions and updating owning documents stay in the session that
   talks to the user; do not hand them to a subagent.
 
+## Verification
+
 Verify the requested scenario through the affected path. Report checks, gaps,
 and temporary workarounds.
+
+A slow test run after every step costs more time and tokens than the edits
+it guards, so match each run to what changed. Module rules and checks the
+user requires take precedence.
+
+- Between steps, run only the narrowest check that covers the edit: one test,
+  one file, a typecheck. Skip it when the step changed nothing a check covers.
+- Run the complete checks for what the change touched once, when the change
+  is complete, before you report or hand off. This final run is required; do
+  not repeat it per step.
+- After a failure, rerun the failing tests. Repeat the full run only when the
+  fix reached beyond them.
+- Do not rerun a check when nothing it covers has changed since it passed.
+- Leave suites unrelated to the change alone and report them as not run.
+- Start a long check in the background and keep working where possible.
 
 ## Language
 
