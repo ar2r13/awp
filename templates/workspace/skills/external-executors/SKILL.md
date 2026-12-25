@@ -1,81 +1,82 @@
 ---
 name: external-executors
-description: Find, permit, and choose another coding CLI, another provider, or the top model tier, and hand it a bounded step. Use only when the user asks for one of these or asks to set up delegation.
+description: Delegate to another coding CLI, provider or the top model tier. Agent Workspace is the default route and owns the limits; a direct CLI launch needs the user's explicit words. Read before launching codex, claude, agy, gemini or another agent CLI, and when the user asks for another model or a second opinion.
 ---
 
 # External executors
 
-Only the orchestrator, the session that talks to the user, discovers or
-launches another coding CLI. A delegate, worker, or reviewer never does.
+Only the orchestrator, the session that talks to the user, delegates to another
+coding CLI or provider. A delegate, worker, or reviewer never does. Native
+subagents of your own tool follow [delegate-step](../delegate-step/SKILL.md).
 
-## Apply the current prompt first
+## Order
 
-"Do not delegate" skips delegation and discovery for the task. "Use only
-Claude with this model" limits the task to that choice and authorizes it for
-this task. Otherwise saved choices apply. Save a new choice only when the user
-asks. Tool permissions apply in every case. If no suitable executor is
-permitted, use a native subagent or work directly.
+1. **Agent Workspace by default** (AWD, also called BeadRun). It checks the
+   user's limits and enabled providers, and shows the run to the user. Start
+   whatever it allows.
+2. **Directly from the shell only when the user explicitly says so** in the
+   current conversation: to bypass Agent Workspace, or to run the CLI directly.
+   This covers the named task, not later ones.
 
-## Inventory, once
+These are not permission for a direct launch:
 
-When an external executor first looks worthwhile, check the user's private
-`~/.awp/executors.md` for the current environment. If there is none, ask
-whether you may look for installed coding agents and models. If the user
-declines, continue without them.
+- "Use all resources", "do it the most efficient way", or a similar general
+  grant. It lets you choose among the routes Agent Workspace allows.
+- "Use Codex", "ask GPT", or another named model. That names the executor;
+  the route is still Agent Workspace.
+- A saved choice in `.local/agents/delegation.md`, or an installed CLI or
+  skill. It says what may be used, not that limits may be skipped.
 
-After approval, scan read-only: native agent tools of this session, `command -v`
-for `codex`, `claude`, `gemini`, `agy`, or a name the user gives, standard
-install locations, version and help output, and model listings. An installed
-CLI, an installed local model, and a model available to the current account
-are separate facts; mark what you could not confirm as `unknown`. Skip
-credentials, installs, and anything that could incur charges.
+If Agent Workspace is unavailable, does not serve this workspace, or refuses
+the start because of a limit, a disabled provider or a pause, do not switch to
+a direct launch yourself. Tell the user the reason and offer the choices: wait,
+another permitted model, native subagents or this session, or a direct launch
+on their word. During a release hold or pause follow the notice it gives.
 
-Save a short inventory in `~/.awp/executors.md`, grouped by environment, with
-paths, versions, models or defaults, and the scan date. Reuse it across
-projects. Refresh it on request, or check one executor when it stops working.
+"Do not delegate" skips delegation for the task.
 
-## Permission
+## Through Agent Workspace
 
-The inventory grants nothing. Show the relevant executors and models and ask
-which to allow and whether to save the choice. A saved choice goes in the
-workspace's private `.local/agents/delegation.md`: allowed executors,
-environments, model IDs or explicitly allowed defaults, data, tools, write
-scope, and any effort, spend, concurrency, or nesting limits. No credentials in
-either file.
+Read limits with `beadrun_limits` and available models with `beadrun_catalog`.
+Every start needs an issue, so create a small one for a second opinion or a
+review, with `task_kind` `research` or `analysis` when it changes no files.
+Start it with `beadrun_start_task` and let the router choose the model and
+billing unless the user named one. Follow
+[detached-dispatch](../detached-dispatch/SKILL.md) for metadata and waiting.
 
 ## Choose
 
 Filter by fit first: required tools and context, ambiguity, cost of errors, and
 how easily the result can be verified. Among capable options, pick the lowest
 expected total cost, counting context, reasoning, verification, retries, and
-coordination. Choose an explicit model and effort where the executor exposes
-them.
+coordination. Treat missing or stale quota as `unknown`; never run a paid
+probe. Paid overflow, credit purchases, and billing changes need the user's
+authorization.
 
-Check quota only when you can read it, for example from Claude Code status line
-data or Codex usage status, and only read-only. Treat missing or stale quota as
-`unknown`; never run a paid probe. If headroom is low or unknown, prefer
-another permitted option or bound the run to a checkpoint. On a limit error,
-confirm the run stopped, hand off by the
-[Beads rules](../beads-tasks/handoff.md), and continue later or with another
-permitted executor. Paid overflow, credit purchases, and billing changes need
-the user's authorization.
+## Direct launch
 
-## Hand off
+Before the launch, read the remaining quota in Agent Workspace if it answers.
+Name the model, effort and remaining quota (or `unknown`) to the user. If
+little is left, say so and wait for their answer. A direct run is not counted
+or stopped by Agent Workspace, so keep it to one bounded step.
 
-Use the brief from [delegate-step](../delegate-step/SKILL.md), with
-`AWP_ROLE=delegate` also set in the child's environment where supported.
-Record the chosen executor, model, effort, and a one-line reason in an issue
-comment. Give the revision and file mapping for remote work, and verify a
-returned patch against the intended base. Use the narrowest permissions and
-sandbox available.
+Use the brief from [delegate-step](../delegate-step/SKILL.md) and set
+`AWP_ROLE=delegate` in the child's environment. Always pass the model and
+effort explicitly, use the narrowest permissions, and detach stdin or the CLI
+may wait for input. Read-only forms:
 
-Known entry points; check the installed version's `--help` for model, effort,
-and tool flags, and its current official documentation for behavior the help
-does not settle:
+```sh
+codex exec -C DIR -s read-only -m MODEL -c model_reasoning_effort=EFFORT -o OUT.md "PROMPT" </dev/null
+claude -p "PROMPT" --model MODEL --effort EFFORT --permission-mode plan --output-format json </dev/null
+agy -p "PROMPT" --model MODEL --effort EFFORT --mode plan --sandbox --output-format json </dev/null
+```
 
-- Claude Code can run `codex exec`, or use the Codex plugin for Claude Code
-  with `/codex:rescue --fresh --model MODEL --effort EFFORT`.
-- Codex can run `claude -p`.
+`claude` and `agy` work in the current directory. In Claude Code use the
+`codex` skill for Codex when installed: its wrapper finds the current binary.
+If a flag is rejected, check the installed version's `--help`, then its current
+official documentation. Do not guess flags.
 
-Use a route only if it keeps the approved permissions, billing mode, and role
-marker.
+On a limit error, confirm the run stopped, hand off by the
+[Beads rules](../beads-tasks/handoff.md), and tell the user. Verify the result
+and any patch yourself. Record the executor, model, effort and the user's
+request for a direct launch in an issue comment when the work has an issue.

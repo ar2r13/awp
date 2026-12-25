@@ -111,9 +111,9 @@ to a single run. Preserve release gates.
 ## Start the run
 
 Without a selected launcher, prefer an independent native session in the
-intended workspace. Give it the issue ID, role, and scope. Keep explicitly
-authorized direct CLI routes available under
-[external-executors](../external-executors/SKILL.md). For a detached CLI,
+intended workspace. Give it the issue ID, role, and scope. Launch a CLI
+directly only when the user explicitly asks for it, by the
+[external-executors](../external-executors/SKILL.md) order. For a detached CLI,
 use a process that outlives this session and log under `.local/`.
 Start the prompt with `AWP_ROLE=worker` or `AWP_ROLE=reviewer` instead of the
 delegate marker, then give the issue ID and workspace path.

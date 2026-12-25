@@ -19,7 +19,7 @@ agent reads only when their trigger applies:
 | [project-manager](templates/workspace/skills/project-manager/SKILL.md) | Capture ideas, plan work, change priorities, start selected work, report status, rotate autonomous PM sessions |
 | [delegate-step](templates/workspace/skills/delegate-step/SKILL.md) | Delegate a bounded step when useful and verify the result |
 | [design-implement](templates/workspace/skills/design-implement/SKILL.md) | Implement pinned Figma and Canvas references using the application's existing stack |
-| [external-executors](templates/workspace/skills/external-executors/SKILL.md) | Opt in to other coding CLIs, providers, or the top model tier |
+| [external-executors](templates/workspace/skills/external-executors/SKILL.md) | Delegate to other coding CLIs, providers, or the top model tier through Agent Workspace; launch directly only on the user's explicit request |
 | [detached-dispatch](templates/workspace/skills/detached-dispatch/SKILL.md) | Run an issue in the background; it reports only in the issue |
 
 Work directly by default. Hand a separate issue to a native session by its
