@@ -19,5 +19,5 @@ Documentation map: [workspace docs]({{RELATIVE_DOCS_INDEX_PATH}}).
 
 Follow existing file style and keep edits focused. Update these instructions when
 the actual commands or conventions change; do not record routine task history.
-Store agent findings and code maps in workspace `docs/modules/<module>/`, outside
-this repository. These instructions contain repository rules, not agent notes.
+Run commands from the module checkout. Keep this file, agent findings and
+code maps in the parent workspace under `docs/modules/<module>/`.

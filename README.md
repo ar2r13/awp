@@ -7,6 +7,11 @@ AWP helps a coding agent set up a project workspace with local instructions and 
 
 The agent sets up the workspace and replaces the starter file with your project instructions. Future sessions use the local files. AWP does not fetch remote instructions during ordinary work.
 
+Start in a parent folder outside your code repositories. The workspace owns
+agent memory, workflows, skills and module rules in `docs/modules/<module>/AGENTS.md`.
+Keep code checkouts free of agent files. If you sync the workspace, use your
+own private repository and exclude the checkouts and local runtime state.
+
 For an existing workspace, select a new pinned AWP revision or local checkout and ask your agent to [update the workspace in place](protocol/update.md).
 
 The workspace's root `AGENTS.md` holds the rules that always apply: how to

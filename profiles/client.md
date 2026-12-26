@@ -5,7 +5,7 @@ frontend standards, and design systems.
 
 For any browser client, copy [Web platform](client/web-platform.md) to
 `docs/modules/<module>/web-platform.md` unless it conflicts with project standards.
-In the module's `AGENTS.md`, link that local copy and require a native feature
+In `docs/modules/<module>/AGENTS.md`, link that copy and require a native feature
 check before adding a frontend dependency, custom browser behavior, or a polyfill.
 Record known browser targets there. For new apps without targets, record
 Baseline Newly available as the AWP default. If the Modern Web Guidance skill is

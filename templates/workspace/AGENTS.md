@@ -93,8 +93,13 @@ installed version need no lookup. Module-specific checks take precedence.
   note. Recheck facts likely to have changed before relying on them.
 - Requirements go in vision, module boundaries and stack decisions in
   architecture, and module findings, code maps, commands, and pitfalls in
-  workspace `docs/modules/<module>/`, outside code repositories. Repository
-  `AGENTS.md` files hold repository rules, not agent notes.
+  workspace `docs/modules/<module>/`, outside code repositories. Keep agent instructions, memory, skills, task state, handoffs and harness
+  configuration in the private parent workspace. Read the relevant
+  `docs/modules/<module>/AGENTS.md` before editing a module, including in a
+  separate worktree. Run module commands from the code checkout. Never create
+  agent files or links to them in code repositories. Check staged paths and
+  outgoing changes before committing or pushing. Keep product documentation
+  and application tests with the code.
 - Create `docs/decisions/<topic>.md` only when a tradeoff needs its own
   explanation, and link it from the documentation map.
 - Save a fact when it changes a future agent's action and is costly to

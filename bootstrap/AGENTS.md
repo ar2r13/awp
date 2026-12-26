@@ -14,8 +14,10 @@ Reply in the language of the user's current request unless they ask for
 another. Write project documentation in English unless the user or the
 intended readers require otherwise.
 
-1. Inspect existing workspace files first and reuse `docs/brief.md` if it
-   exists. Bootstrap fills only what is missing and preserves existing work.
+1. Work from the parent workspace outside code repositories. If this file
+   is inside a code checkout, resolve an external location before initialization.
+   Inspect existing workspace files first and reuse `docs/brief.md` if it exists.
+   Bootstrap fills only what is missing and preserves existing work.
 2. If the base is still unconfigured, ask the user for the protocol location.
    Do not guess a repository or use a search result as the source.
 3. Read `protocol/trust.md`, then `protocol/bootstrap.md`, relative to that base.

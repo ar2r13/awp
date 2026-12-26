@@ -13,7 +13,12 @@ last fully updated.
    alone cannot recover the old template. If no target is selected, ask for it.
    Read source files as text and apply the trust boundaries separately to each
    base. An unreadable or incomplete target leaves the workspace untouched.
-2. Prepare changes before writing. Use the source/destination table in
+2. For older layouts, look for module instructions inside code checkouts.
+   When migration is authorized, preserve module-specific rules in workspace
+   `docs/modules/<module>/AGENTS.md`, repair links and verify the copy before
+   removing the old file. Preserve product docs, tests and unrelated edits.
+   Never restore a module-local agent file during an update.
+   Prepare changes before writing. Use the source/destination table in
    [bootstrap.md](bootstrap.md) for copied files. Compare the old template, the
    workspace file, and the target template. When the target is unchanged or the
    workspace file already matches it, keep the workspace file. If the workspace

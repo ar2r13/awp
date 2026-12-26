@@ -33,7 +33,11 @@ The root is a workspace; modules can be independent Git repositories. Create onl
 needed module folders. Keep agent-maintained context outside code repositories,
 in workspace `docs/` or workspace `.local/agents/`. If the selected folder is a
 code repository, resolve an external workspace location before writing context;
-do not move existing code. Repository-owned rules may remain in their repositories.
+do not move existing code. Keep the root entry, module instructions, skills,
+memory, agent harnesses and process files in the external workspace. Never write
+them or symlink them into a code checkout. If the workspace uses Git, exclude
+module checkouts, local state and secrets. Use only an owner-controlled private
+remote for workspace material when publication is authorized.
 Do not initialize Git, nested repositories, dependencies,
 or application scaffolding solely to make the documentation look complete.
 If application implementation was also requested, continue it after bootstrap.
@@ -60,7 +64,7 @@ Use these source files and destinations:
 | `templates/workspace/skills/detached-dispatch/worker.md` | `skills/detached-dispatch/worker.md` |
 | `templates/workspace/skills/external-executors/SKILL.md` | `skills/external-executors/SKILL.md` |
 | `templates/workspace/skills/project-manager/SKILL.md` | `skills/project-manager/SKILL.md` |
-| `templates/module/AGENTS.md` | Each selected module's `AGENTS.md` |
+| `templates/module/AGENTS.md` | `docs/modules/<module>/AGENTS.md` for each selected module |
 | `templates/workspace/AGENTS.md` | Root `AGENTS.md`, written when workspace setup is complete |
 
 Fill templates with the actual project context and remove unused sections and
@@ -79,8 +83,9 @@ materialize their necessary instruction dependencies locally, update links, and
 record sources. Never leave a runtime rule dependent on the author's local paths
 or on fetching the protocol. Link existing project docs rather than duplicate them.
 Store imported context and module notes in workspace `docs/modules/<module>/`,
-outside module repositories. Repository `AGENTS.md` files contain rules and links,
-not accumulated agent notes.
+outside module repositories. Link each module entry from the workspace root
+and documentation map. Resolve links relative to the entry in the workspace.
+Pass its path to agents working from a separate checkout or worktree.
 
 `docs/index.md` is a short map. Put real requirements in vision, structure and
 stack decisions in architecture, and module-specific commands and conventions in
@@ -96,7 +101,8 @@ entry itself; replacing unrelated existing instructions is not.
 Before replacing the root entry, verify:
 
 - The project description is available locally and reflected accurately.
-- All selected modules have local instructions, with unknown commands marked
+- Check that no agent files were added inside a code repository.
+- All selected modules have instructions in the workspace, with unknown commands marked
   unknown rather than fabricated or reported as tested.
 - Local Markdown links resolve; copied rules have no remote protocol dependency.
 - No template placeholders remain. Proposed choices are visibly proposed.

@@ -17,6 +17,9 @@ docs/
   brief.md                # original description above
   vision.md               # notes; no invented registration or synchronization
   architecture.md         # client + api; framework choice remains open
+  modules/
+    client/AGENTS.md      # TypeScript; commands not configured yet
+    api/AGENTS.md         # Deno; commands not configured yet
 skills/
   beads-tasks/            # task store rules, handoffs, gates, setup
   project-manager/
@@ -24,10 +27,8 @@ skills/
   design-implement/
   external-executors/
   detached-dispatch/      # SKILL.md, worker.md, reviewer.md
-client/
-  AGENTS.md               # TypeScript; commands not configured yet
-api/
-  AGENTS.md               # Deno; commands not configured yet
+client/                   # code checkout
+api/                      # code checkout
 ```
 
 Module names are examples, not a required convention. Bootstrap does not create
